@@ -1,0 +1,34 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  align-items: stretch; /* Alles wird auf die volle Breite gezogen. */
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh; /* 100dvh heißt der Body nimmt immer mindestens den ganzen Screen ein. */
+}
+
+.content {
+  flex-grow: 1; /* Der Content nimmt so viel Platz wie möglich ein. */
+}
+
+.h1-currentSide{
+    width: 100%;
+    height: 80px;
+    background-color: blueviolet;
+    text-align: center;
+    color: white;
+    border-radius: 5%;
+}
+
+.h2-footer{
+    width: 100%;
+    height: 40px;
+    background-color: blueviolet;
+    text-align: center;
+    color: white;
+    border-radius: 5%;
+}
