@@ -9,7 +9,9 @@ function App() {
 
     <>
       <Header/>
+      <div className="content">
       <SelectorCard />
+      </div>
       <Footer/>
     </>
   )

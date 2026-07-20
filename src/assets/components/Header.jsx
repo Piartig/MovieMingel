@@ -3,7 +3,7 @@ import './Header.css'
 function Header(){
     return(
     <header>
-      <h1 class="h1-currentSide">MovieMingel</h1>
+      <h1 className="h1-currentSide">MovieMingel</h1>
     </header>
     )
 }
