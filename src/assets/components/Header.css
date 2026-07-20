@@ -6,6 +6,7 @@
 
 
 .h1-currentSide{
+  position: relative;
     width: 100%;
     height: 80px;
     background-color: blueviolet;
@@ -13,4 +14,12 @@
     color: white;
     border-radius: 5%;
 }
+
+.burger-placement{
+position: absolute;
+right: 15px;
+transform: translateY(-130%); 
+}
+
+
 
