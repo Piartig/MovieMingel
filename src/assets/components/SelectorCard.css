@@ -120,6 +120,7 @@
     border-width: 0.5px;
 }
 
-button, img{
+button,
+img {
     user-select: none;
 }

@@ -2,15 +2,15 @@ import Header from '../assets/components/Header';
 import Footer from '../assets/components/Footer';
 import SelectorCard from '../assets/components/SelectorCard';
 
-function CreateProfile(){
-return (
+function CreateProfile() {
+  return (
     <>
-      <Header/>
+      <Header />
       <div className="content">
         <h1> ... Weiterleitung von SelectCategory (eigentlich nicht in der Navbar) </h1>
-      <SelectorCard />
+        <SelectorCard />
       </div>
-      <Footer/>
-      </>
+      <Footer />
+    </>
   )
-  } export default CreateProfile
+} export default CreateProfile

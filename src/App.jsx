@@ -21,9 +21,9 @@ function App() {
           <Route path="/" element={<Home />} />
           <Route path="/compare" element={<Compare />} />
           <Route path="/selectcategory" element={<SelectCategory />} />
-            <Route path="/create" element={<CreateProfile />} />
-            <Route path="/results" element={<Results />} />
-            <Route path="/resultserror" element={<ResultsERROR />} />
+          <Route path="/create" element={<CreateProfile />} />
+          <Route path="/results" element={<Results />} />
+          <Route path="/resultserror" element={<ResultsERROR />} />
         </Route>
       </Routes>
     </Router>

@@ -4,39 +4,82 @@
   padding: 0;
 }
 
-
-.h1-currentSide{
+.h1-currentSide {
   position: relative;
-    width: 100%;
-    height: 80px;
-    background-color: blueviolet;
-    text-align: center;
-    color: white;
-    border-radius: 5%;
+  width: 100%;
+  height: 80px;
+  background-color: #532b88;
+  text-align: center;
+  color: white;
+  border-radius: 0% 0% 15% 15%;
 }
 
-.burger-placement{
-position: absolute;
-right: 15px;
-transform: translateY(-130%); 
+.burger-placement {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 1000;
 }
 
-.nav-openMenu{
+/* Menü-Overlay */
+.nav-openMenu {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 300px;
+  height: auto;
+  border-radius: 0% 0% 0% 20%;
+  background: #ded0ef;
+  padding: 80px 20px 20px 20px;
   display: flex;
-  /* flex-direction: column;   Links untereinander anordnen */
-  gap: 15px; /* Abstand zwischen den einzelnen Links */
-   
+  flex-direction: column;
+  gap: 15px;
+  z-index: 999;
+  animation: slideIn 0.3s;
 }
 
-.nav-openMenu .nav-link, 
+
+/* Menü-Links */
+.nav-openMenu .nav-link,
 .nav-openMenu .nav-link-DEV {
-  color: #ffffff;  
-  text-decoration: none;     /* Kein Unterstrich */
-  font-family: sans-serif;   
+  color: #000000;
+  text-decoration: none;
+  font-family: sans-serif;
   font-size: 16px;
   font-weight: 500;
-  display: block;     
+  display: block;
+  padding: 10px;
+  height: auto;
+}
+
+/* Hover-Effekt */
+.nav-openMenu .nav-link:hover,
+.nav-openMenu .nav-link-DEV:hover {
+  animation: curve 0.3s ease-in-out forwards;
+  background: rgb(252, 255, 248);
+
 }
 
 
+/* Animations
+https://kulturbanause.de/blog/css-keyframe-animationen/*/
+@keyframes slideIn {
+  from {
+    transform: translateX(100%);
+  }
 
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes curve {
+  0% {
+    background: transparent;
+  }
+
+  100% {
+    border-radius: 20%;
+    background: #EDFCDE;
+  }
+}
