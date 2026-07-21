@@ -7,6 +7,7 @@ return (
     <>
       <Header/>
       <div className="content">
+        <h1> ... Weiterleitung von SelectCategory (eigentlich nicht in der Navbar) </h1>
       <SelectorCard />
       </div>
       <Footer/>
