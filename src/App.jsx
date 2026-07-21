@@ -1,21 +1,19 @@
 import './App.css'
-import SelectorCard from './assets/components/SelectorCard';
-import Header from './assets/components/Header';
-import Footer from './assets/components/Footer';
+import { BrowserRouter as Router, Route, Routes} from "react-router-dom"
+import Home from './pages/Home';
 
 
 function App() {
 
   return (
+    <Router>
+      <Routes>
+        <Route>
+          <Route path = "/" element = {<Home/>}/>
+        </Route>
+      </Routes>
+    </Router>
 
-    <>
-      <Header/>
-      <div className="content">
-      <SelectorCard />
-      </div>
-      <Footer/>
-
-  </>
   )
 }
 
