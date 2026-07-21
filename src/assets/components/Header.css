@@ -46,7 +46,7 @@
 }
 
 
-/* Menü-Links */
+/* Nav-Menü-Links */
 .nav-openMenu .nav-link,
 .nav-openMenu .nav-link-DEV {
   color: #000000;
@@ -62,7 +62,7 @@
 /* Hover-Effekt */
 .nav-openMenu .nav-link:hover,
 .nav-openMenu .nav-link-DEV:hover {
-  animation: curve 0.3s ease-in-out forwards;
+  animation: curve 1s ease-in-out forwards;
   background: rgb(252, 255, 248);
 
 }
