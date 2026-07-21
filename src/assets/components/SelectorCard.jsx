@@ -17,7 +17,7 @@ function SelectorCard() {
               ↻
             </button>
             <div className="posterbild-front">
-              <div style={{ height: '100px', width: '100px', background: '#ddd', borderRadius: '8px' }} />
+              <div style={{ height: '100px', width: '100px', background: '#fffff', borderRadius: '8px' }} />
             </div>
             <button className="btn-yes">✓</button>
             <button className="btn-no">✗</button>

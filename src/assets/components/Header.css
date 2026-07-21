@@ -4,14 +4,21 @@
   padding: 0;
 }
 
-.h1-currentSide {
+.h1-appName {
   position: relative;
   width: 100%;
   height: 80px;
+  font-size: 40px;
   background-color: #532b88;
   text-align: center;
   color: white;
   border-radius: 0% 0% 15% 15%;
+}
+
+.h2-currentSide{
+  font-size: 20px;
+  text-align: center;
+  color: white;
 }
 
 .burger-placement {
@@ -29,7 +36,7 @@
   width: 300px;
   height: auto;
   border-radius: 0% 0% 0% 20%;
-  background: #ded0ef;
+  background: #ded0efb9;
   padding: 80px 20px 20px 20px;
   display: flex;
   flex-direction: column;
@@ -59,7 +66,6 @@
   background: rgb(252, 255, 248);
 
 }
-
 
 /* Animations
 https://kulturbanause.de/blog/css-keyframe-animationen/*/
