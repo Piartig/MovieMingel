@@ -13,7 +13,8 @@ function HamburgerComp(){
                 toggle={setOpen}
             />
             {open && <div className="openMenu">
-                <a href="Google.com">Google</a>
+                <a href="create">Profil anlegen</a>
+                <a href="/">Home</a>
             </div>}
         </div>
     )

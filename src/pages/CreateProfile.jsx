@@ -1,0 +1,15 @@
+import Header from '../assets/components/Header';
+import Footer from '../assets/components/Footer';
+import SelectorCard from '../assets/components/SelectorCard';
+
+function CreateProfile(){
+return (
+    <>
+      <Header/>
+      <div className="content">
+      <SelectorCard />
+      </div>
+      <Footer/>
+      </>
+  )
+  } export default CreateProfile
