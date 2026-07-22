@@ -33,7 +33,7 @@ function SelectCategory() {
     const nextPageHandler = () => {
         const selectedGenres = Object.keys(checkbox).filter(key => checkbox[key]);
         
-        if (selectedGenres.length < 1) {
+        if (selectedGenres.length < 2) {
             alert('Bitte wähle mindestens zwei Kategorien aus!');
             return;
         }
