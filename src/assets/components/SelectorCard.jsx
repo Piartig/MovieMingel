@@ -1,69 +1,83 @@
 import { useState, useEffect } from 'react'
+import { useLocation } from 'react-router-dom';
 import './SelectorCard.css'
 
 function SelectorCard() {
-  const [isFlipped, setIsFlipped] = useState(false)
-  const [currentIndex, setCurrentIndex] = useState(0)
-  const [movies, setMovies] = useState([])
-  const [liked, setliked] = useState([])
+  const [isFlipped, setIsFlipped] = useState(false) // Drehende Karte
+  const [currentIndex, setCurrentIndex] = useState(0) // Index "abfrage"
+  const [movies, setMovies] = useState([]) // Film-Liste
+  const [, setliked] = useState([]) // Liste der gelikten Filme, weitergabe an download
+  const location = useLocation();
+  const {activeGenres } = location.state || {}; // Übergabe von "selectcategory"
   const APIkey = "1d75bc597b095c2b0ce0d472dfa07ca9"
-
 
   function toggleFlip() {
     setIsFlipped((prev) => !prev)
   }
 
-  function setGenres() {
-    const genres = [
-      { name: "action", id: 28 },
-      { name: "drama", id: 18 },
-      { name: "comedy", id: 35 },
-      { name: "sciencefiction", id: 878 },
-      { name: "thriller", id: 53 },
-    ]
-    const selectedGenre = genres[0]
-    return (selectedGenre)
-  }
+ useEffect(() => {
+  const fetchMovies = async () => {
+    try {
+      const genreMap = {
+        action: 28,
+        drama: 18,
+        comedy: 35,
+        sciencefiction: 878,
+        thriller: 53
+      }; // Top 5 Kategorien
 
-  useEffect(() => {
-    const fetchMovies = async () => {
-      try {
-        const selectedGenre = setGenres()
+      const allMovies = []; // Initialisieren der gesamnten FilmListe
+
+      for (let i = 0; i < activeGenres.length; i++) {
+        const genreId = genreMap[activeGenres[i]];
+        
         const response = await fetch(
-          `https://api.themoviedb.org/3/discover/movie?api_key=${APIkey}&with_genres=${selectedGenre.id}&sort_by=vote_average.desc&vote_count.gte=100&language=de`
-        );
+          `https://api.themoviedb.org/3/discover/movie?api_key=${APIkey}&with_genres=${genreId}&sort_by=vote_average.desc&vote_count.gte=100&language=de`
+        ); // API-Abfrage
 
-
-        const data = await response.json()
+        const data = await response.json(); // Die API-Abfrage wird als Json ausgegeben, daher setzte ich die Ergenisse in die Liste "MovieList"
 
         const MovieList = data.results.slice(0, 20).map(movie => ({
           id: movie.id,
           title: movie.title,
           overview: movie.overview,
           img: movie.poster_path,
-        }))
+          rating: movie.vote_average,
+          genre: activeGenres[i]
+        }));
 
-        setMovies(MovieList)
-        console.log(MovieList)
-      } catch (error) {
-        console.error("Ladefehler: ", error)
+        allMovies.push(...MovieList); // Legt alle Filme in eine ganze FilmListe mit Filmen aus allen gewählten Kategorien
       }
-    }
 
-    fetchMovies()
-  }, [])
+      setMovies(allMovies);
+      console.log('Alle Filme:', allMovies);
+    
+
+    } catch (error) {
+      console.error("Ladefehler: ", error);
+      
+    }
+  };
+
+  if (activeGenres && activeGenres.length > 0) {
+    fetchMovies();
+  }
+}, [activeGenres]); // Geht so oft durch, wie die activeGenres-Liste lang ist. 
 
   function nextMovie() {
-    setCurrentIndex((prevIndex) => (prevIndex + 1) % movies.length)
+    setCurrentIndex((latestIndex) => (latestIndex + 1) % movies.length) // erhöht einen Index um 1 
   }
-  const currentMovie = movies[currentIndex]
+
+  const currentMovie = movies[currentIndex] // Gibt einzelnd die Filme aus der Liste aus
 
   function setlikedMovies() {
-    setliked((newLike) => [...newLike, currentMovie])
+    if (currentMovie) {
+      setliked((newLike) => [...newLike, currentMovie]) // Für die Übergabe an den Download
+    }
   }
 
-  function getlikedMovies() {
-    console.log(liked)
+  if (movies.length === 0) {
+    return <div>🎬 Klappe und... </div> // Während der Browser Lädt
   }
 
   return (
@@ -85,7 +99,7 @@ function SelectorCard() {
                       />
                     )}
                     <h3>{currentMovie.title}</h3>
-
+                    <p>Bewertung: {currentMovie.rating.toFixed(1)}</p>
                   </div>
                 )}
               </div>
@@ -93,8 +107,7 @@ function SelectorCard() {
               <button onClick={() => {
                 nextMovie();
                 setlikedMovies();
-              }} className="btn-yes" >✓</button>
-
+              }} className="btn-yes">✓</button>
             </div>
           </div>
 
@@ -121,15 +134,15 @@ function SelectorCard() {
               <button onClick={() => {
                 nextMovie();
                 setlikedMovies();
-              }} className="btn-yes" >✓</button>
+              }} className="btn-yes">✓</button>
             </div>
           </div>
         </div>
       </div>
 
       <div className="remaining">
-        <span> {currentIndex + 1} / {movies.length}</span>
-        <button onClick={getlikedMovies}>???</button>
+        <span>{currentIndex + 1} / {movies.length}</span>
+
       </div>
     </div>
   )
