@@ -6,8 +6,6 @@ import Compare from './pages/Compare';
 import SelectCategory from './pages/SelectCategory';
 import Results from './pages/Results';
 import ResultsERROR from './pages/ResultsERROR';
-
-
 import CreateProfile from './pages/CreateProfile';
 
 

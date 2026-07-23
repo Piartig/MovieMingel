@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { useLocation } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import './SelectorCard.css'
 
 function SelectorCard() {
@@ -7,62 +7,63 @@ function SelectorCard() {
   const [currentIndex, setCurrentIndex] = useState(0) // Index "abfrage"
   const [movies, setMovies] = useState([]) // Film-Liste
   const [, setliked] = useState([]) // Liste der gelikten Filme, weitergabe an download
-  const location = useLocation();
-  const {activeGenres } = location.state || {}; // Übergabe von "selectcategory"
+  const location = useLocation(); 
+  const navigate = useNavigate(); // Zur Weiterleitung, wenn /create aufgerufen wird
+  const { activeGenres } = location.state || {}; // Übergabe von "selectcategory"
   const APIkey = "1d75bc597b095c2b0ce0d472dfa07ca9"
 
   function toggleFlip() {
     setIsFlipped((prev) => !prev)
   }
 
- useEffect(() => {
-  const fetchMovies = async () => {
-    try {
-      const genreMap = {
-        action: 28,
-        drama: 18,
-        comedy: 35,
-        sciencefiction: 878,
-        thriller: 53
-      }; // Top 5 Kategorien
+  useEffect(() => {
+    const fetchMovies = async () => {
+      try {
+        const genreMap = {
+          action: 28,
+          drama: 18,
+          comedy: 35,
+          sciencefiction: 878,
+          thriller: 53
+        }; // Top 5 Kategorien
 
-      const allMovies = []; // Initialisieren der gesamnten FilmListe
+        const allMovies = []; // Initialisieren der gesamnten FilmListe
 
-      for (let i = 0; i < activeGenres.length; i++) {
-        const genreId = genreMap[activeGenres[i]];
-        
-        const response = await fetch(
-          `https://api.themoviedb.org/3/discover/movie?api_key=${APIkey}&with_genres=${genreId}&sort_by=vote_average.desc&vote_count.gte=100&language=de`
-        ); // API-Abfrage
+        for (let i = 0; i < activeGenres.length; i++) {
+          const genreId = genreMap[activeGenres[i]];
 
-        const data = await response.json(); // Die API-Abfrage wird als Json ausgegeben, daher setzte ich die Ergenisse in die Liste "MovieList"
+          const response = await fetch(
+            `https://api.themoviedb.org/3/discover/movie?api_key=${APIkey}&with_genres=${genreId}&sort_by=vote_average.desc&vote_count.gte=100&language=de`
+          ); // API-Abfrage
 
-        const MovieList = data.results.slice(0, 20).map(movie => ({
-          id: movie.id,
-          title: movie.title,
-          overview: movie.overview,
-          img: movie.poster_path,
-          rating: movie.vote_average,
-          genre: activeGenres[i]
-        }));
+          const data = await response.json(); // Die API-Abfrage wird als Json ausgegeben, daher setzte ich die Ergenisse in die Liste "MovieList"
 
-        allMovies.push(...MovieList); // Legt alle Filme in eine ganze FilmListe mit Filmen aus allen gewählten Kategorien
+          const MovieList = data.results.slice(0, 20).map(movie => ({
+            id: movie.id,
+            title: movie.title,
+            overview: movie.overview,
+            img: movie.poster_path,
+            rating: movie.vote_average,
+            genre: activeGenres[i]
+          }));
+
+          allMovies.push(...MovieList); // Legt alle Filme in eine ganze FilmListe mit Filmen aus allen gewählten Kategorien
+        }
+
+        setMovies(allMovies);
+        console.log('Alle Filme:', allMovies);
+
+
+      } catch (error) {
+        console.error("Ladefehler: ", error);
+
       }
+    };
 
-      setMovies(allMovies);
-      console.log('Alle Filme:', allMovies);
-    
-
-    } catch (error) {
-      console.error("Ladefehler: ", error);
-      
+    if (activeGenres && activeGenres.length > 0) {
+      fetchMovies();
     }
-  };
-
-  if (activeGenres && activeGenres.length > 0) {
-    fetchMovies();
-  }
-}, [activeGenres]); // Geht so oft durch, wie die activeGenres-Liste lang ist. 
+  }, [activeGenres]); // Geht so oft durch, wie die activeGenres-Liste lang ist. 
 
   function nextMovie() {
     setCurrentIndex((latestIndex) => (latestIndex + 1) % movies.length) // erhöht einen Index um 1 
@@ -76,9 +77,11 @@ function SelectorCard() {
     }
   }
 
-  if (movies.length === undefined || activeGenres.length === 0 ){
-    return <a href="/selectcategory">Profil anlegen</a> // Wenn der User direkt auf /create zugreifen möchte 
-  }
+  useEffect(() => {
+    if (activeGenres === undefined || activeGenres.length === 0) {
+      navigate('/selectcategory');
+    }
+  }, [activeGenres, navigate]) // Weiterleitung zur Kategorie-Auswahl sollte der user direkt auf /create gehen wollen
   if (movies.length === 0) {
     return <div>🎬 Klappe und... </div> // Während der Browser Lädt
   }
@@ -148,6 +151,8 @@ function SelectorCard() {
 
       </div>
     </div>
+    
+
   )
 }
 
