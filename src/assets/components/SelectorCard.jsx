@@ -6,11 +6,12 @@ function SelectorCard() {
   const [isFlipped, setIsFlipped] = useState(false) // Drehende Karte
   const [currentIndex, setCurrentIndex] = useState(0) // Index "abfrage"
   const [movies, setMovies] = useState([]) // Film-Liste
-  const [, setliked] = useState([]) // Liste der gelikten Filme, weitergabe an download
-  const location = useLocation(); 
+  const [liked, setliked] = useState([]) // Liste der gelikten Filme, weitergabe an download
+  const location = useLocation();
   const navigate = useNavigate(); // Zur Weiterleitung, wenn /create aufgerufen wird
   const { activeGenres } = location.state || {}; // Übergabe von "selectcategory"
   const APIkey = "1d75bc597b095c2b0ce0d472dfa07ca9"
+  const [isDone, setIsDone] = useState(false);
 
   function toggleFlip() {
     setIsFlipped((prev) => !prev)
@@ -29,7 +30,7 @@ function SelectorCard() {
 
         const allMovies = []; // Initialisieren der gesamnten FilmListe
 
-        for (let i = 0; i < activeGenres.length; i++) {
+        for (let i = 0; i < activeGenres.length; i++) { // Geht so oft durch, wie die activeGenres-Liste lang ist. 
           const genreId = genreMap[activeGenres[i]];
 
           const response = await fetch(
@@ -63,10 +64,16 @@ function SelectorCard() {
     if (activeGenres && activeGenres.length > 0) {
       fetchMovies();
     }
-  }, [activeGenres]); // Geht so oft durch, wie die activeGenres-Liste lang ist. 
+  }, [activeGenres]);
 
   function nextMovie() {
-    setCurrentIndex((latestIndex) => (latestIndex + 1) % movies.length) // erhöht einen Index um 1 
+    if (currentIndex + 1 >= movies.length) { // Wenn Einträge leer, weiter zu download
+      download()
+    } else { setCurrentIndex((latestIndex) => (latestIndex + 1) % movies.length) } // erhöht einen Index um 1 
+  }
+
+  function download() {
+    setIsDone(true);
   }
 
   const currentMovie = movies[currentIndex] // Gibt einzelnd die Filme aus der Liste aus
@@ -84,6 +91,16 @@ function SelectorCard() {
   }, [activeGenres, navigate]) // Weiterleitung zur Kategorie-Auswahl sollte der user direkt auf /create gehen wollen
   if (movies.length === 0) {
     return <div>🎬 Klappe und... </div> // Während der Browser Lädt
+  }
+
+if (isDone) { // Wenn isDone auf true gesetzt wurde (durch Abfrage ob MovieList zuende ist) wird der Download vorbereitet 
+  console.log(liked)
+    return (
+      <div className="download-screen">
+        <h2>Auswahl beendet!</h2>
+        <p>Ihr Download wird verarbeitet...</p>
+      </div>
+    )
   }
 
   return (
@@ -151,7 +168,7 @@ function SelectorCard() {
 
       </div>
     </div>
-    
+
 
   )
 }
