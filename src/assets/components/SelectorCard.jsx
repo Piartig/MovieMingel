@@ -76,6 +76,9 @@ function SelectorCard() {
     }
   }
 
+  if (movies.length === undefined || activeGenres.length === 0 ){
+    return <a href="/selectcategory">Profil anlegen</a> // Wenn der User direkt auf /create zugreifen möchte 
+  }
   if (movies.length === 0) {
     return <div>🎬 Klappe und... </div> // Während der Browser Lädt
   }

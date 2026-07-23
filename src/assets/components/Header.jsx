@@ -9,7 +9,7 @@ const TITLE_MAP = { /* Die Titel in einer Map speichern für leichten zugang */
     '/about': '- Über uns -',
     '/selectcategory': '- Profil anlegen -',
     '/compare': '- Profile vergleichen -',
-    '/create': '- Karte erstellen -',
+    '/create': '- Prioritätenliste erstellen -',
     '/results': '- Ergebnisse -',
     '/resultserror': '- Fehler -',
 };
