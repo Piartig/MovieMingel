@@ -1,15 +1,106 @@
+import { useRef, useState } from 'react';
 import Header from '../assets/components/Header';
 import Footer from '../assets/components/Footer';
 
 function Compare() {
+    const [status, setStatus] = useState('');
+    const [filesSelected, setFilesSelected] = useState([]);
+    const [waiting, setWaiting] = useState([]);
+
+    const inputFileRef = useRef(null); // Wird mithilfe von JSX and ref übergeben
+    const btnUploadRef = useRef(null);
+    const fileMax = 5; // Maximal nur 5 
+
+    // Upload-Funktion
+    const uploadHandler = () => {
+        if (filesSelected.length === 0) return; // Verarbeitung Prüfen
+
+        setStatus('Verarbeite...');
+
+        let count = 0; // Zähler der verarbeiteten Dateien
+        const allData = []; // Datensammler
+
+        filesSelected.forEach(file => { // Verarbeitet einzelnd
+            setWaiting(true)
+            const reader = new FileReader(); // Dateninhalt
+
+            reader.onload = function (event) { // Aufgerufen nach lesen der Dateninhalte vom FileReader
+                try {
+                    const json = JSON.parse(event.target.result); // Parser
+                    console.log(file.name + ':', json);
+
+                    json.processedAt = new Date().toISOString(); // Json mit Timestamp
+                    allData.push({
+                        name: file.name,
+                        data: json
+                    }); // Gespeicherte gesammelte Dateien
+                setWaiting(false)
+                    
+                } catch (error) { // Error falls Datei kein JSON
+                    setStatus('Fehler in ' + file.name + ': Ungültiges JSON');
+                    console.log(error);
+                }
+
+                count++;
+                if (count === filesSelected.length) {
+                    setStatus('Fertig: ' + allData.length + ' Dateien verarbeitet'); // Sobald alle verarbeitet sind
+                    console.log
+
+                }
+
+            };
+
+            reader.readAsText(file);
+
+        });
+    };
+
+    // Dateiauswahl
+    const fileChangeHandler = (event) => {
+        const files = Array.from(event.target.files); // Dateien zu einer Liste (fakearray)
+
+        if (files.length > fileMax || !files.every(file => file.name.endsWith('.json'))) { // Prüfung ob es eine Json-Datei ist und max 5 
+            setStatus('Max. ' + fileMax + ' JSON-Dateien'); // Fehlermeldung
+            setFilesSelected([]); // Leeren
+            if (inputFileRef.current) {
+                inputFileRef.current.value = ''; // Input zurücksetzen
+            }
+            return;
+        }
+
+        setFilesSelected(files); // Dateien speichern
+        setStatus(files.length + ' Dateien gewählt'); // Status 
+    };
+
     return (
         <>
             <Header />
             <div className="content">
                 <div><h1>Comparing Profiles</h1></div>
+
+                <div>
+                    <input
+                        type="file"
+                        ref={inputFileRef}
+                        onChange={fileChangeHandler}
+                        multiple
+                        accept=".json"
+                    />
+                    <button
+                        ref={btnUploadRef}
+                        onClick={uploadHandler}
+                        disabled={filesSelected.length === 0}
+                    >
+                        Hochladen
+                    </button>
+                    <div>{status}</div>
+                    <div>{waiting ? <p>⏳</p> : <p> </p>} </div>
+
+                </div>
             </div>
             <Footer />
         </>
-    )
-} export default Compare
+    );
+}
 
+export default Compare;
