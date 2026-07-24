@@ -97,21 +97,21 @@ function SelectorCard() {
   }
 
   const downloadJSON = () => {
-    const likedJsonString = JSON.stringify(liked, null, 2); // Macht aus der likedList zu einem JSON-String ("null, 2" zur besseren Einsicht)
-    const blob = new Blob([likedJsonString]); // Datei Okjekt als Blob
+    const likedJsonString = JSON.stringify(liked, null, 2); // Macht aus der likedList zu einem JSON-String ("null, 2" zur Einrückung)
+    const blob = new Blob([likedJsonString]); // Datei Okjekt als Byte-Array
     const number = Math.random().toString().slice(2,6) // zufällige Zahl nicht zu lang werden lassen durch slice
 
     // Download Link
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = `liked_list_${number}.json`; // Random-Number um die Dateien nicht Umbennenen zu müssen und trotzdem zuweisbare Dateien zu haben
-    document.body.appendChild(link)
+    const url = URL.createObjectURL(blob); // Temporäre url auf das Objekt
+    const link = document.createElement('a'); // a-Tag link
+    link.href = url; // Verweisung auf die Blob-url
+    link.download = `liked_list_${number}.json`; //Navigiert nicht, sondern lädt rundter +  random-Number um die Dateien nicht Umbennenen zu müssen und trotzdem zuweisbare Dateien zu haben
+    document.body.appendChild(link) // appendChild setzt es zum Ende von Body, für DOM
 
     // Download starten
-    link.click();
+    link.click(); // Mausklick simulation
 
-    // Aufräumen
+    // Temporäres Aufräumen 
     document.body.removeChild(link);
     URL.revokeObjectURL(url);
 
