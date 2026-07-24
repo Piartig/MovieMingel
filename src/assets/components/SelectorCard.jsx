@@ -3,15 +3,17 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import './SelectorCard.css'
 
 function SelectorCard() {
+  const APIkey = "1d75bc597b095c2b0ce0d472dfa07ca9"
   const [isFlipped, setIsFlipped] = useState(false) // Drehende Karte
   const [currentIndex, setCurrentIndex] = useState(0) // Index "abfrage"
   const [movies, setMovies] = useState([]) // Film-Liste
+  const currentMovie = movies[currentIndex] // Gibt einzelnd die Filme aus der Liste aus
   const [liked, setliked] = useState([]) // Liste der gelikten Filme, weitergabe an download
   const location = useLocation();
   const navigate = useNavigate(); // Zur Weiterleitung, wenn /create aufgerufen wird
   const { activeGenres } = location.state || {}; // Übergabe von "selectcategory"
-  const APIkey = "1d75bc597b095c2b0ce0d472dfa07ca9"
   const [isDone, setIsDone] = useState(false);
+
 
   function toggleFlip() {
     setIsFlipped((prev) => !prev)
@@ -66,6 +68,7 @@ function SelectorCard() {
     }
   }, [activeGenres]);
 
+
   function nextMovie() {
     if (currentIndex + 1 >= movies.length) { // Wenn Einträge leer, weiter zu download
       download()
@@ -76,7 +79,6 @@ function SelectorCard() {
     setIsDone(true);
   }
 
-  const currentMovie = movies[currentIndex] // Gibt einzelnd die Filme aus der Liste aus
 
   function setlikedMovies() {
     if (currentMovie) {
@@ -90,15 +92,40 @@ function SelectorCard() {
     }
   }, [activeGenres, navigate]) // Weiterleitung zur Kategorie-Auswahl sollte der user direkt auf /create gehen wollen
   if (movies.length === 0) {
-    return <div>🎬 Klappe und... </div> // Während der Browser Lädt
+    return <div>🎬 Klappe und... </div> // Während der Browser Lädt#
+    // !!!Muss noch zu 'nem gif
   }
 
-if (isDone) { // Wenn isDone auf true gesetzt wurde (durch Abfrage ob MovieList zuende ist) wird der Download vorbereitet 
-  console.log(liked)
+  const downloadJSON = () => {
+    const likedJsonString = JSON.stringify(liked, null, 2); // Macht aus der likedList zu einem JSON-String ("null, 2" zur besseren Einsicht)
+    const blob = new Blob([likedJsonString]); // Datei Okjekt als Blob
+    const number = Math.random().toString().slice(2,6) // zufällige Zahl nicht zu lang werden lassen durch slice
+
+    // Download Link
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `liked_list_${number}.json`; // Random-Number um die Dateien nicht Umbennenen zu müssen und trotzdem zuweisbare Dateien zu haben
+    document.body.appendChild(link)
+
+    // Download starten
+    link.click();
+
+    // Aufräumen
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+
+    }
+
+
+  if (isDone) { // Wenn isDone auf true gesetzt wurde (durch Abfrage ob MovieList zuende ist) wird der Download vorbereitet 
+    console.log(liked)
     return (
       <div className="download-screen">
         <h2>Auswahl beendet!</h2>
-        <p>Ihr Download wird verarbeitet...</p>
+        <button onClick={downloadJSON}> 
+          Liste als JSON herunterladen
+        </button>
       </div>
     )
   }
