@@ -34,7 +34,7 @@ function SelectCategory() {
         const selectedGenres = Object.keys(checkbox).filter(key => checkbox[key]);
         
         /* if (selectedGenres.length < 2) {
-            alert('Bitte wähle mindestens zwei Kategorien aus!'); // !! DEAKTIVIER WÄHREND DES ENTWICKELNS ANMACHEN
+            alert('Bitte wähle mindestens zwei Kategorien aus!'); // TODO: AKTIVIEREN !! DEAKTIVIER WÄHREND DES ENTWICKELNS ANMACHEN
             return;
         } */
         

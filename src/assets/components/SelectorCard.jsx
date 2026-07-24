@@ -3,7 +3,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import './SelectorCard.css'
 
 function SelectorCard() {
-  const APIkey = "1d75bc597b095c2b0ce0d472dfa07ca9"
+  const APIkey = "1d75bc597b095c2b0ce0d472dfa07ca9" // TODO:  privat setzen? + neuer Key 
   const [isFlipped, setIsFlipped] = useState(false) // Drehende Karte
   const [currentIndex, setCurrentIndex] = useState(0) // Index "abfrage"
   const [movies, setMovies] = useState([]) // Film-Liste
@@ -12,7 +12,7 @@ function SelectorCard() {
   const location = useLocation();
   const navigate = useNavigate(); // Zur Weiterleitung, wenn /create aufgerufen wird
   const { activeGenres } = location.state || {}; // Übergabe von "selectcategory"
-  const [isDone, setIsDone] = useState(false);
+  const [isDone, setIsDone] = useState(false); // Abfrage zur Beendung
 
 
   function toggleFlip() {
@@ -32,7 +32,7 @@ function SelectorCard() {
 
         const allMovies = []; // Initialisieren der gesamnten FilmListe
 
-        for (let i = 0; i < activeGenres.length; i++) { // Geht so oft durch, wie die activeGenres-Liste lang ist. 
+        for (let i = 0; i < activeGenres.length; i++) { // Geht so oft durch, wie die activeGenres-Liste lang ist
           const genreId = genreMap[activeGenres[i]];
 
           const response = await fetch(
@@ -99,7 +99,7 @@ function SelectorCard() {
   const downloadJSON = () => {
     const likedJsonString = JSON.stringify(liked, null, 2); // Macht aus der likedList zu einem JSON-String ("null, 2" zur Einrückung)
     const blob = new Blob([likedJsonString]); // Datei Okjekt als Byte-Array
-    const number = Math.random().toString().slice(2,6) // zufällige Zahl nicht zu lang werden lassen durch slice
+    const number = Math.random().toString().slice(2, 6) // zufällige Zahl nicht zu lang werden lassen durch slice
 
     // Download Link
     const url = URL.createObjectURL(blob); // Temporäre url auf das Objekt
@@ -115,7 +115,7 @@ function SelectorCard() {
     document.body.removeChild(link);
     URL.revokeObjectURL(url);
 
-    }
+  }
 
 
   if (isDone) { // Wenn isDone auf true gesetzt wurde (durch Abfrage ob MovieList zuende ist) wird der Download vorbereitet 
@@ -123,7 +123,7 @@ function SelectorCard() {
     return (
       <div className="download-screen">
         <h2>Auswahl beendet!</h2>
-        <button onClick={downloadJSON}> 
+        <button onClick={downloadJSON}>
           Liste als JSON herunterladen
         </button>
       </div>
@@ -176,7 +176,19 @@ function SelectorCard() {
                       />
                     )}
                     <h3>{currentMovie.title}</h3>
-                    <h4 className="movie-overview">{currentMovie.overview}</h4>
+                    <h4 className="movie-overview">
+                      {currentMovie.overview ? (
+                        currentMovie.overview
+                      ) : (
+                        <a
+                          href={`https://google.com/search?q=${encodeURIComponent(currentMovie.title)} Film Beschreibung`} // Beschreibung auf Google suchen, falls aus TMDB keine Gefunden wurde
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          Beschreibung Suchen
+                        </a>
+                      )}
+                    </h4>
                   </div>
                 )}
               </div>
