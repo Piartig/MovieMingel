@@ -175,7 +175,16 @@ function SelectorCard() {
                         alt={currentMovie.title}
                       />
                     )}
-                    <h3>{currentMovie.title}</h3>
+                    <h3>{currentMovie.title}{" "}
+                      <a className="youtube-href"
+                        href={`https://www.youtube.com/results?search_query=${encodeURIComponent(currentMovie.title)}+Film+Trailer+Deutsch`} // Beschreibung auf Google suchen, falls aus TMDB keine Gefunden wurde
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        ▶ Youtube
+                      </a>
+                    </h3>
+
                     <h4 className="movie-overview">
                       {currentMovie.overview ? (
                         currentMovie.overview
