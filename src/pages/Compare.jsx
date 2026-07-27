@@ -1,10 +1,10 @@
 import { useRef, useState } from 'react';
-import { useNavigate } from 'react-router-dom'; // ← Import hinzufügen
+import { useNavigate } from 'react-router-dom'; 
 import Header from '../assets/components/Header';
 import Footer from '../assets/components/Footer';
 
 function Compare() {
-    const genreDE = { /* Die Titel in einer Map speichern für leichten zugang */
+    const genreDE = { // Die Titel auf Deutsch für die Anzeige
         'action': 'Aktion',
         'drama': 'Drama',
         'comedy': 'Komödie',
@@ -16,7 +16,7 @@ function Compare() {
     const [filesSelected, setFilesSelected] = useState([]);
     const [waiting, setWaiting] = useState([]);
     const [matchingMovies, setMatchingMovies] = useState([]);
-    const navigate = useNavigate(); // Zur Weiterleitung, wenn /create aufgerufen wird
+    const navigate = useNavigate(); // Zur Weiterleitung, wenn es keine Ergebnisse gibt
 
     const inputFileRef = useRef(null); // Wird mithilfe von JSX and ref übergeben
     const btnUploadRef = useRef(null);
