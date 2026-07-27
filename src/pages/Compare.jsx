@@ -34,8 +34,8 @@ function Compare() {
                         name: file.name,
                         data: json
                     }); // Gespeicherte gesammelte Dateien
-                setWaiting(false)
-                    
+                    setWaiting(false)
+
                 } catch (error) { // Error falls Datei kein JSON
                     setStatus('Fehler in ' + file.name + ': Ungültiges JSON');
                     console.log(error);
@@ -46,13 +46,13 @@ function Compare() {
                     setStatus('Fertig: ' + allData.length + ' Dateien verarbeitet'); // Sobald alle verarbeitet sind
                     console.log
 
+                    const result = compareAll(allData);
+                    console.log(result)
                 }
-
             };
-
             reader.readAsText(file);
-
         });
+
     };
 
     // Dateiauswahl
@@ -71,6 +71,30 @@ function Compare() {
         setFilesSelected(files); // Dateien speichern
         setStatus(files.length + ' Dateien gewählt'); // Status 
     };
+
+    function compareAll(allData) {
+        if (!Array.isArray(allData) || allData.length === 0) return null; // Überprüfung ob die Daten leer sind
+
+        // Extrahiere alle likedMovies Listen im richtigen Format
+        const moviesLists = allData.map(item =>
+            Array.isArray(item?.data) ? item.data : (item?.data?.likedMovies || [])
+        );
+
+        const currentSmallest = moviesLists.reduce((smallest, next) => { // Die Basis ist die kleinste Liste
+            return next.length < smallest.length ? next : smallest;
+        }, moviesLists[0]);
+
+        const remainingData = moviesLists.filter(list => list !== currentSmallest); // Daten außer die kleinste Liste
+
+        const matchingMovies = currentSmallest.filter(film => {
+            return remainingData.every(profil => {  // .every() prüft, ob die Bedingung für ALLE restlichen Datensätze (Profile) gilt
+                const likedMovies = profil || [];  // profil ist jetzt schon die Liste
+                return likedMovies.some(pFilm => pFilm.id === film.id);  // .some() prüft, ob mindestens ein Film im Profil die gleiche ID hat
+            });
+        });
+
+        return matchingMovies;
+    }
 
     return (
         <>
