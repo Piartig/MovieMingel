@@ -1,60 +1,61 @@
 import { useRef, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom'; // ← Import hinzufügen
 import Header from '../assets/components/Header';
 import Footer from '../assets/components/Footer';
 
-function Compare() { // Um die Genres passend Deutsch anzuzeigen
-    const genreDE = {
+function Compare() {
+    const genreDE = { /* Die Titel in einer Map speichern für leichten zugang */
         'action': 'Aktion',
         'drama': 'Drama',
         'comedy': 'Komödie',
         'Sciencefiction': 'Sci-fi',
         'thriller': 'Horror',
     };
-    
+
     const [status, setStatus] = useState('');
     const [filesSelected, setFilesSelected] = useState([]);
     const [waiting, setWaiting] = useState([]);
     const [matchingMovies, setMatchingMovies] = useState([]);
-    const navigate = useNavigate();
+    const navigate = useNavigate(); // Zur Weiterleitung, wenn /create aufgerufen wird
 
-    const inputFileRef = useRef(null);
+    const inputFileRef = useRef(null); // Wird mithilfe von JSX and ref übergeben
     const btnUploadRef = useRef(null);
-    const fileMax = 5;
+    const fileMax = 5; // Maximal nur 5 
 
+    // Upload-Funktion
     const uploadHandler = () => {
-        if (filesSelected.length === 0) return;
+        if (filesSelected.length === 0) return; // Verarbeitung Prüfen
 
         setStatus('Verarbeite...');
 
-        let count = 0;
-        const allData = [];
+        let count = 0; // Zähler der verarbeiteten Dateien
+        const allData = []; // Datensammler
 
-        filesSelected.forEach(file => {
+        filesSelected.forEach(file => { // Verarbeitet einzelnd
             setWaiting(true)
-            const reader = new FileReader();
+            const reader = new FileReader(); // Dateninhalt
 
-            reader.onload = function (event) {
+            reader.onload = function (event) { // Aufgerufen nach lesen der Dateninhalte vom FileReader
                 try {
-                    const json = JSON.parse(event.target.result);
+                    const json = JSON.parse(event.target.result); // Parser
                     console.log(file.name + ':', json);
 
-                    json.processedAt = new Date().toISOString();
+                    json.processedAt = new Date().toISOString(); // Json mit Timestamp
                     allData.push({
                         name: file.name,
                         data: json
-                    });
+                    }); // Gespeicherte gesammelte Dateien
                     setWaiting(false)
 
-                } catch (error) {
+                } catch (error) { // Error falls Datei kein JSON
                     setStatus('Fehler in ' + file.name + ': Ungültiges JSON');
                     console.log(error);
                 }
 
                 count++;
                 if (count === filesSelected.length) {
-                    setStatus('Fertig: ' + allData.length + ' Dateien verarbeitet');
-                    
+                    setStatus('Fertig: ' + allData.length + ' Dateien verarbeitet'); // Sobald alle verarbeitet sind
+
                     const result = compareAll(allData);
                     setMatchingMovies(result || []);
                     console.log(result);
@@ -64,46 +65,49 @@ function Compare() { // Um die Genres passend Deutsch anzuzeigen
         });
     };
 
+    // Dateiauswahl
     const fileChangeHandler = (event) => {
-        const files = Array.from(event.target.files);
+        const files = Array.from(event.target.files); // Dateien zu einer Liste (fakearray)
         setMatchingMovies([]);
 
-        if (files.length > fileMax || !files.every(file => file.name.endsWith('.json'))) {
-            setStatus('Max. ' + fileMax + ' JSON-Dateien');
-            setFilesSelected([]);
+        if (files.length > fileMax || !files.every(file => file.name.endsWith('.json'))) { // Prüfung ob es eine Json-Datei ist und max 5 
+            setStatus('Max. ' + fileMax + ' JSON-Dateien'); // Fehlermeldung
+            setFilesSelected([]); // Leeren
             if (inputFileRef.current) {
-                inputFileRef.current.value = '';
+                inputFileRef.current.value = ''; // Input zurücksetzen
             }
             return;
         }
 
-        setFilesSelected(files);
-        setStatus(files.length + ' Dateien gewählt');
+        setFilesSelected(files); // Dateien speichern
+        setStatus(files.length + ' Dateien gewählt'); // Status 
     };
 
     function compareAll(allData) {
-        if (!Array.isArray(allData) || allData.length === 0) return null;
+        if (!Array.isArray(allData) || allData.length === 0) return null; // Überprüfung ob die Daten leer sind
 
+        // Extrahiere alle likedMovies Listen im richtigen Format
         const moviesLists = allData.map(item =>
             Array.isArray(item?.data) ? item.data : (item?.data?.likedMovies || [])
         );
 
-        const currentSmallest = moviesLists.reduce((smallest, next) => {
+        const currentSmallest = moviesLists.reduce((smallest, next) => { // Die Basis ist die kleinste Liste
             return next.length < smallest.length ? next : smallest;
         }, moviesLists[0]);
 
-        const remainingData = moviesLists.filter(list => list !== currentSmallest);
+        const remainingData = moviesLists.filter(list => list !== currentSmallest); // Daten außer die kleinste Liste
 
         const matchingMovies = currentSmallest.filter(film => {
-            return remainingData.every(profil => {
-                const likedMovies = profil || [];
-                return likedMovies.some(pFilm => pFilm.id === film.id);
+            return remainingData.every(profil => {  // .every() prüft, ob die Bedingung für ALLE restlichen Datensätze (Profile) gilt
+                const likedMovies = profil || [];  // profil ist jetzt schon die Liste
+                return likedMovies.some(pFilm => pFilm.id === film.id);  // .some() prüft, ob mindestens ein Film im Profil die gleiche ID hat
             });
         });
 
         return matchingMovies;
     }
 
+    // Wenn keine gemeinsamen Filme gefunden wurden, weiterleiten
     const handleNoMatches = () => {
         navigate('/resultserror');
     };
@@ -146,7 +150,7 @@ function Compare() { // Um die Genres passend Deutsch anzuzeigen
                                         />
                                     )}
                                     <h3>{film.title || film.name}</h3>
-                                    <p>{genreDE[film.genre]}</p>
+                                    <p>{genreDE[film.rating]}</p>
                                     {film.rating && <p>Bewertung: {film.rating.toFixed(1)}</p>}
                                 </div>
                             ))}
