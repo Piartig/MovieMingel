@@ -1,12 +1,29 @@
+import './Home.css'
 import Header from '../assets/components/Header';
 import Footer from '../assets/components/Footer';
+import { useNavigate } from 'react-router-dom';
 
 function Home() {
+    const navigate = useNavigate();
+    const handleCreateButton = () => {
+        navigate('/selectcategory');
+    };
+    const handleCompareButton = () => {
+        navigate('/compare');
+    };
+
     return (
         <>
             <Header />
             <div className="content">
-                <div><h1>Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.</h1></div>
+                <div className="create-route border">
+                    <p>Profil Erstellen</p>
+                    <button className="btn-create" onClick={handleCreateButton}>📝</button>
+                </div>
+                <div className="compare-route border">
+                    <p>Profile Vergleichen</p>
+                    <button className="btn-compare" onClick={handleCompareButton}>🔎</button>
+                </div>
             </div>
             <Footer />
         </>
