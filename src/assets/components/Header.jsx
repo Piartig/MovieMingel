@@ -5,8 +5,8 @@ import Hamburger from 'hamburger-react'
 
 
 const TITLE_MAP = { /* Die Titel in einer Map speichern für leichten zugang */
-    '/': '- Home -',
-    '/about': '- Über uns -',
+    '/': '',
+    '/about': '- Anleitug -',
     '/selectcategory': '- Profil anlegen -',
     '/compare': '- Profile vergleichen -',
     '/create': '- Prioritätenliste erstellen -',
@@ -35,7 +35,7 @@ function HamburgerComp() {
                 <a href="about" className="nav-link">Über MovieMingle</a>
                 <a href="/selectcategory" className="nav-link">Profil anlegen</a>
                 <a href="/compare" className="nav-link" handle="title: ">Profile vergleichen</a>
-                <a href="/" className="nav-link-DEV">Home</a>
+                <a href="/" className="nav-link-DEV">Willkommen</a>
                 <a href="/create" className="nav-link-DEV">Karte</a>
                 <a href="/results" className="nav-link-DEV">Ergebnisse</a>
                 <a href="/resultserror" className="nav-link-DEV">ERROR keine Ergebnisse sadface</a>

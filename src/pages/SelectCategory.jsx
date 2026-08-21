@@ -1,3 +1,4 @@
+import './SelectCategory.css'
 import Header from '../assets/components/Header';
 import Footer from '../assets/components/Footer';
 import { useState } from 'react';
@@ -50,9 +51,14 @@ function SelectCategory() {
         <>
             <Header />
             <div className="content">
+                <div className="explain">
+                    <p>Wähle mindestens 2 Kategorien um zu starten! </p>
+
+                </div>
                 {Object.keys(checkbox).map((key) => (
-                    <label key={key}>
+                    <label key={key} className="checkboxBox">
                         <input
+                            className = "cbx-category"
                             type="checkbox"
                             name={key}
                             checked={checkbox[key]}
@@ -61,7 +67,7 @@ function SelectCategory() {
                         {genreLabels[key] || key}
                     </label>
                 ))}
-                <button onClick={nextPageHandler}>
+                <button className="btn-next" onClick={nextPageHandler}>
                     Mit gewählten Kategorien starten
                 </button>
             </div>

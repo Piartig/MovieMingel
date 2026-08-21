@@ -1,0 +1,12 @@
+.content{
+display: flex;
+flex-direction: grid;
+align-items: flex-start;
+}
+
+.instruction{
+background-color: #f9affa2c;
+border-left: 6px solid #F9AFFA;
+padding: 5px;
+align-items: flex-start;
+}

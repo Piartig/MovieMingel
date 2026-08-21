@@ -1,0 +1,44 @@
+.explain{
+  display: flex;
+  flex-direction: row;
+  align-content: flex;
+  background-color: #f9affa2c;
+  border-left: 6px solid #F9AFFA;
+  padding: 5px;
+}
+.checkboxBox{
+  display: flex;
+  padding: 50px;
+  flex-direction: row-reverse;
+  text-align: center;
+  align-items: space-evenly;
+}
+.cbx-category{
+  display: block;
+  position: relative;
+  cursor: pointer;
+  font-size: 22px;
+  user-select: none;
+}
+
+.cbx-category input {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+  height: 0;
+  width: 0;
+}
+
+.btn-next{
+  display: flex;
+  flex-grow: 0; /* <-- flex grow, damit der button wächst:: brauche ich hier... nicht? */
+
+    border-radius: 10% 10% 10% 10%;
+    font-size: 2rem;
+    background-color: #f9affaa8;
+
+}
+
+.btn-next:hover{
+  background-color: #F9AFFA;
+}

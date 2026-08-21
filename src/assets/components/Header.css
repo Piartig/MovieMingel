@@ -62,8 +62,8 @@
 /* Hover-Effekt */
 .nav-openMenu .nav-link:hover,
 .nav-openMenu .nav-link-DEV:hover {
-  animation: curve 1s ease-in-out forwards;
-  background: rgb(252, 255, 248);
+  animation: curve 0.2s ease-in-out forwards;
+  background: #F9AFFA;
 
 }
 
@@ -86,6 +86,6 @@ https://kulturbanause.de/blog/css-keyframe-animationen/*/
 
   100% {
     border-radius: 20%;
-    background: #EDFCDE;
+    background: #F9AFFA;
   }
 }
