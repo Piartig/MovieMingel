@@ -1,0 +1,181 @@
+/* Hauptcontainer - zentriert alles */
+.content {
+    max-width: 50%;
+    margin: 0 auto;
+    padding: 20px;
+    min-height: 70vh;
+}
+
+/* Upload-Bereich mit Box */
+.content label {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 30px;
+    background: #f9affa18;
+    border-radius: 12px;
+    border: 2px dashed #dee2e6;
+    margin-bottom: 30px;
+    gap: 10px;
+}
+
+/* Input-Feld hübsch machen */
+.in-upload {
+    padding: 10px;
+    border: 1px solid #ced4da;
+    border-radius: 6px;
+    background: white;
+    width: 100%;
+    max-width: 400px;
+    cursor: pointer;
+}
+
+.in-upload:hover {
+    border-color: #F9AFFA;
+}
+
+/* Hochladen Button */
+.content label button {
+    padding: 10px 30px;
+    background: #f9affac2;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.content label button:hover:not(:disabled) {
+    background: #F9AFFA;
+}
+
+.content label button:disabled {
+    background: #adb5bd;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+/* Überschrift "Ergebnisse" */
+.results h2 {
+    color: #333;
+    font-size: 24px;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+/* Jeder Film als eigene Zeile */
+.results .film-item {
+    display: flex;
+    align-items: center;
+    padding: 15px 20px;
+    margin-bottom: 10px;
+    background: #f8f9fa;
+    border-radius: 10px;
+    border-left: 4px solid #F9AFFA;
+    transition: all 0.2s;
+}
+
+.results .film-item:hover {
+    background: #f1f3f5;
+    transform: translateX(5px);
+}
+
+/* Film-Titel (Name) */
+.results .film-title {
+    font-weight: 600;
+    font-size: 18px;
+    color: #333;
+    min-width: 150px;
+}
+
+/* Film-Details (Kategorie, Länge, Rating) */
+.results .film-details {
+    display: flex;
+    gap: 30px;
+    color: #666;
+    font-size: 14px;
+    flex-wrap: wrap;
+}
+
+.results .film-details span {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+/* Kleine Icons für die Details (optional) */
+.results .film-details .category::before {
+    content: "🎬 ";
+}
+
+.results .film-details .length::before {
+    content: "⏱️ ";
+}
+
+.results .film-details .rating::before {
+    content: "⭐ ";
+}
+
+/* --- Status-Text (Ladeanimation) --- */
+.content label div {
+    font-size: 16px;
+    color: #333;
+    text-align: center;
+    min-height: 30px;
+}
+
+.content label div p {
+    margin: 0;
+    font-size: 2rem;
+}
+
+/* "Keine Filme gefunden" Button */
+.results button {
+    padding: 12px 30px;
+    background: #ffc107;
+    color: #333;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s;
+    margin: 20px auto;
+    display: block;
+}
+
+.results button:hover {
+    background: #e0a800;
+    transform: scale(1.02);
+}
+
+/* Responsive für Handys */
+@media (max-width: 600px) {
+    .content {
+        padding: 10px;
+    }
+    
+    .content label {
+        padding: 20px;
+    }
+    
+    .in-upload {
+        max-width: 100%;
+    }
+    
+    /* Ergebnisse responsive */
+    .results .film-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+    
+    .results .film-title {
+        min-width: auto;
+        width: 100%;
+    }
+    
+    .results .film-details {
+        gap: 15px;
+        width: 100%;
+    }
+}

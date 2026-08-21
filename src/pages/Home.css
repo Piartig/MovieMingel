@@ -1,10 +1,27 @@
+.content {
+    height: 70vh;
+}
+
+/* hilfsklasse für links-rechts alignment */
+.group {
+    display: flex;
+}
+
+/* hilfsklasse für oben-unten alignment */
+.stack {
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    height: 100%;
+}
+
 .border {
     border-color: grey;
     border: 1px;
     border-style: dotted;
 }
 
-.create-route{
+.create-route {
     display: flex;
     flex-direction: column;
     text-align: center;
@@ -12,10 +29,10 @@
 
     min-width: 16rem;
     min-height: 16rem;
-    margin-right: 10rem;    
+    margin-right: 10rem;
 }
 
-.compare-route{
+.compare-route {
     display: flex;
     flex-direction: column;
     text-align: center;
@@ -27,15 +44,17 @@
 }
 
 
-.btn-create, 
+.btn-create,
 .btn-compare {
-    flex-grow: 1; /* <-- flex grow, damit der button wächst */
+    flex-grow: 1;
+    /* <-- flex grow, damit der button wächst */
 
     border-radius: 10% 10% 10% 10%;
     font-size: 8rem;
     background-color: #f9affaa8;
 }
 
-.btn-compare:hover,.btn-create:hover{
+.btn-compare:hover,
+.btn-create:hover {
     background-color: #F9AFFA;
 }

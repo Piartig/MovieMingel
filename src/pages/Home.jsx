@@ -16,13 +16,17 @@ function Home() {
         <>
             <Header />
             <div className="content">
-                <div className="create-route border">
-                    <p>Profil Erstellen</p>
-                    <button className="btn-create" onClick={handleCreateButton}>📝</button>
-                </div>
-                <div className="compare-route border">
-                    <p>Profile Vergleichen</p>
-                    <button className="btn-compare" onClick={handleCompareButton}>🔎</button>
+                <div className="stack">
+                    <div className="group">
+                        <div className="create-route border">
+                            <p>Profil Erstellen</p>
+                            <button className="btn-create" onClick={handleCreateButton}>📝</button>
+                        </div>
+                        <div className="compare-route border">
+                            <p>Profile Vergleichen</p>
+                            <button className="btn-compare" onClick={handleCompareButton}>🔎</button>
+                        </div>
+                    </div>
                 </div>
             </div>
             <Footer />

@@ -1,3 +1,4 @@
+import './Compare.css'
 import { useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom'; 
 import Header from '../assets/components/Header';
@@ -116,10 +117,11 @@ function Compare() {
         <>
             <Header />
             <div className="content">
-                <div><h1>Comparing Profiles</h1></div>
-
-                <div>
-                    <input
+                <label>
+                    <div>{status}</div>
+                    <div>{waiting ? <p>📤</p> : <p> </p>}</div>
+                    <input 
+                        className ="in-upload"
                         type="file"
                         ref={inputFileRef}
                         onChange={fileChangeHandler}
@@ -133,9 +135,7 @@ function Compare() {
                     >
                         Hochladen
                     </button>
-                    <div>{status}</div>
-                    <div>{waiting ? <p>⏳</p> : <p> </p>}</div>
-                </div>
+                </label>
 
                 <div className="results">
                     {matchingMovies.length > 0 ? (
