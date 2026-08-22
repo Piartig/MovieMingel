@@ -1,13 +1,64 @@
 /* Hauptcontainer - zentriert alles */
-.content {
-    max-width: 50%;
+.content-compare {
+    max-width: 90%;
     margin: 0 auto;
     padding: 20px;
     min-height: 70vh;
 }
 
+/* hilfsklasse für links-rechts alignment */
+.group-compare {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 1px 2px 3px #5c1eadbb;
+}
+
+.group-compare img:hover {
+    transform: scale(1.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.group-compare img {
+    width: 100%;
+    max-width: 300px;
+    height: auto;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.group-compare h3 {
+    margin: 10px 0 5px 0;
+    font-size: 18px;
+    color: #333;
+    text-align: center;
+}
+
+.group-compare p {
+    margin: 4px 0;
+    color: #666;
+    font-size: 14px;
+    text-align: center;
+}
+
+/* hilfsklasse für oben-unten alignment */
+.stack-compare {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+    padding: 20px 0;
+}
+
+.stack-compare h2 {
+    display: flex;
+    align-items: center;
+}
+
 /* Upload-Bereich mit Box */
-.content label {
+.content-compare label {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -19,7 +70,7 @@
     gap: 10px;
 }
 
-/* Input-Feld hübsch machen */
+/* Input-Feld */
 .in-upload {
     padding: 10px;
     border: 1px solid #ced4da;
@@ -35,7 +86,7 @@
 }
 
 /* Hochladen Button */
-.content label button {
+.content-compare label button {
     padding: 10px 30px;
     background: #f9affac2;
     color: white;
@@ -45,11 +96,11 @@
     cursor: pointer;
 }
 
-.content label button:hover:not(:disabled) {
+.content-compare label button:hover:not(:disabled) {
     background: #F9AFFA;
 }
 
-.content label button:disabled {
+.content-compare label button:disabled {
     background: #adb5bd;
     cursor: not-allowed;
     opacity: 0.7;
@@ -63,77 +114,11 @@
     text-align: center;
 }
 
-/* Jeder Film als eigene Zeile */
-.results .film-item {
-    display: flex;
-    align-items: center;
-    padding: 15px 20px;
-    margin-bottom: 10px;
-    background: #f8f9fa;
-    border-radius: 10px;
-    border-left: 4px solid #F9AFFA;
-    transition: all 0.2s;
-}
-
-.results .film-item:hover {
-    background: #f1f3f5;
-    transform: translateX(5px);
-}
-
-/* Film-Titel (Name) */
-.results .film-title {
-    font-weight: 600;
-    font-size: 18px;
-    color: #333;
-    min-width: 150px;
-}
-
-/* Film-Details (Kategorie, Länge, Rating) */
-.results .film-details {
-    display: flex;
-    gap: 30px;
-    color: #666;
-    font-size: 14px;
-    flex-wrap: wrap;
-}
-
-.results .film-details span {
-    display: flex;
-    align-items: center;
-    gap: 5px;
-}
-
-/* Kleine Icons für die Details (optional) */
-.results .film-details .category::before {
-    content: "🎬 ";
-}
-
-.results .film-details .length::before {
-    content: "⏱️ ";
-}
-
-.results .film-details .rating::before {
-    content: "⭐ ";
-}
-
-/* --- Status-Text (Ladeanimation) --- */
-.content label div {
-    font-size: 16px;
-    color: #333;
-    text-align: center;
-    min-height: 30px;
-}
-
-.content label div p {
-    margin: 0;
-    font-size: 2rem;
-}
-
 /* "Keine Filme gefunden" Button */
 .results button {
     padding: 12px 30px;
-    background: #ffc107;
-    color: #333;
+    background: #5c1eadbb;
+    color: #f8f8f8;
     border: none;
     border-radius: 8px;
     font-size: 16px;
@@ -144,38 +129,53 @@
 }
 
 .results button:hover {
-    background: #e0a800;
-    transform: scale(1.02);
+    background: #5D1EAD;
 }
 
-/* Responsive für Handys */
-@media (max-width: 600px) {
+/* Status-Text  */
+.content-compare label div {
+    font-size: 16px;
+    color: #333;
+    text-align: center;
+    min-height: 30px;
+}
+
+.content-compare label div p {
+    margin: 0;
+    font-size: 2rem;
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+    .stack {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+@media (max-width: 992px) {
+    .stack {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+    }
+}
+
+@media (max-width: 768px) {
     .content {
-        padding: 10px;
+        max-width: 95%;
     }
-    
-    .content label {
-        padding: 20px;
+
+    .stack {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
     }
-    
-    .in-upload {
-        max-width: 100%;
+
+    .group-compare img {
+        max-width: 200px;
     }
-    
-    /* Ergebnisse responsive */
-    .results .film-item {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 10px;
-    }
-    
-    .results .film-title {
-        min-width: auto;
-        width: 100%;
-    }
-    
-    .results .film-details {
-        gap: 15px;
-        width: 100%;
+}
+
+@media (max-width: 480px) {
+    .stack {
+        grid-template-columns: 1fr;
     }
 }

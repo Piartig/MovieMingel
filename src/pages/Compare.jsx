@@ -114,35 +114,39 @@ function Compare() {
     };
 
     return (
-        <>
-            <Header />
-            <div className="content">
-                <label>
-                    <div>{status}</div>
-                    <div>{waiting ? <p>📤</p> : <p> </p>}</div>
-                    <input 
-                        className ="in-upload"
-                        type="file"
-                        ref={inputFileRef}
-                        onChange={fileChangeHandler}
-                        multiple
-                        accept=".json"
-                    />
-                    <button
-                        ref={btnUploadRef}
-                        onClick={uploadHandler}
-                        disabled={filesSelected.length === 0}
-                    >
-                        Hochladen
-                    </button>
-                </label>
+    <>
+        <Header />
+        <div className="content">
+            <div className="content-compare">
+                {/* Nur anzeigen wenn keine Ergebnisse da sind */}
+                {matchingMovies.length === 0 && (
+                    <label>
+                        <div>{status}</div>
+                        <div>{waiting ? <p>📤</p> : <p> </p>}</div>
+                        <input 
+                            className ="in-upload"
+                            type="file"
+                            ref={inputFileRef}
+                            onChange={fileChangeHandler}
+                            multiple
+                            accept=".json"
+                        />
+                        <button
+                            ref={btnUploadRef}
+                            onClick={uploadHandler}
+                            disabled={filesSelected.length === 0}
+                        >
+                            Hochladen
+                        </button>
+                    </label>
+                )}
 
                 <div className="results">
                     {matchingMovies.length > 0 ? (
-                        <div>
+                        <div className="stack-compare" >
                             <h2>Gemeinsame Filme ({matchingMovies.length})</h2>
                             {matchingMovies.map((film, index) => (
-                                <div key={index}>
+                                <div className="group-compare" key={index}>
                                     {film.img && (
                                         <img
                                             src={`https://image.tmdb.org/t/p/w500${film.img}`}
@@ -160,9 +164,10 @@ function Compare() {
                     ) : null}
                 </div>
             </div>
-            <Footer />
-        </>
-    );
+        </div>
+        <Footer />
+    </>
+);
 }
 
 export default Compare;

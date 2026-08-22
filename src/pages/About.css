@@ -1,14 +1,14 @@
-.content {
+.content-about {
     min-height: 70vh;
 }
 
 /* hilfsklasse für links-rechts alignment */
-.group {
+.group-about {
     display: flex;
 }
 
 /* hilfsklasse für oben-unten alignment */
-.stack {
+.stack-about {
     display: flex;
     justify-content: center;
     flex-direction: column;

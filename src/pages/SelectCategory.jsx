@@ -51,25 +51,28 @@ function SelectCategory() {
         <>
             <Header />
             <div className="content">
-                <div className="explain">
-                    <p>Wähle mindestens 2 Kategorien um zu starten! </p>
-
+                <div className="stack-category">
+                    <div className="explain">
+                        <p>Wähle mindestens 2 Kategorien um zu starten! </p>
+                    </div>
+                    <div className="group-category">
+                        {Object.keys(checkbox).map((key) => (
+                            <label key={key} className="checkboxBox">
+                                <input
+                                    className = "cbx-category"
+                                    type="checkbox"
+                                    name={key}
+                                    checked={checkbox[key]}
+                                    onChange={changeHandler}
+                                />
+                                {genreLabels[key] || key}
+                            </label>
+                        ))}
+                    </div>
+                    <button className="btn-next" onClick={nextPageHandler}>
+                        Mit gewählten Kategorien starten
+                    </button>
                 </div>
-                {Object.keys(checkbox).map((key) => (
-                    <label key={key} className="checkboxBox">
-                        <input
-                            className = "cbx-category"
-                            type="checkbox"
-                            name={key}
-                            checked={checkbox[key]}
-                            onChange={changeHandler}
-                        />
-                        {genreLabels[key] || key}
-                    </label>
-                ))}
-                <button className="btn-next" onClick={nextPageHandler}>
-                    Mit gewählten Kategorien starten
-                </button>
             </div>
             <Footer />
         </>

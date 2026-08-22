@@ -41,10 +41,10 @@ function About() {
     return (
         <>
             <Header />
-            <div className="content">
-                <div className="stack">
+            <div className="content-about">
+                <div className="stack-about">
                     {instructions.map((instruction, index) => (
-                        <div className="group">
+                        <div className="group-about">
                             <p className="instruction" key={index}>{instruction}</p>
                         </div>
                     ))}

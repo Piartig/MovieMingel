@@ -16,8 +16,8 @@ function Home() {
         <>
             <Header />
             <div className="content">
-                <div className="stack">
-                    <div className="group">
+                <div className="stack-home">
+                    <div className="group-home">
                         <div className="create-route border">
                             <p>Profil Erstellen</p>
                             <button className="btn-create" onClick={handleCreateButton}>📝</button>

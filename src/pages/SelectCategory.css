@@ -1,3 +1,16 @@
+/* hilfsklasse für oben-unten alignment */
+.stack-category {
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    height: 100%;
+}
+
+/* hilfsklasse für links-rechts alignment */
+.group-category {
+    display: flex;
+}
+
 .explain{
   display: flex;
   flex-direction: row;
