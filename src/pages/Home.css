@@ -1,6 +1,11 @@
 /* hilfsklasse für links-rechts alignment */
 .group-home {
     display: flex;
+    flex-wrap: wrap; /* Ermöglicht Umbruch bei kleinen Bildschirmen */
+    justify-content: center;
+    align-items: center;
+    gap: 2rem; /* Abstand zwischen den Elementen */
+    padding: 20px;
 }
 
 /* hilfsklasse für oben-unten alignment */
@@ -11,21 +16,15 @@
     height: 100%;
 }
 
-.border {
-    border-color: grey;
-    border: 1px;
-    border-style: dotted;
-}
-
 .create-route {
     display: flex;
     flex-direction: column;
     text-align: center;
     font-size: 2rem;
-
     min-width: 16rem;
     min-height: 16rem;
-    margin-right: 10rem;
+    flex: 1 1 auto; /* Ermöglicht gleichmäßige Skalierung */
+    max-width: 300px; /* Verhindert zu breites Wachsen */
 }
 
 .compare-route {
@@ -33,24 +32,72 @@
     flex-direction: column;
     text-align: center;
     font-size: 2rem;
-
     min-width: 16rem;
     min-height: 16rem;
-    margin-left: 10rem;
+    flex: 1 1 auto; /* Ermöglicht gleichmäßige Skalierung */
+    max-width: 300px; /* Verhindert zu breites Wachsen */
 }
-
 
 .btn-create,
 .btn-compare {
     flex-grow: 1;
-    /* <-- flex grow, damit der button wächst */
-
+    box-shadow: 3px 2px 1px 3px #5c1eadbb;
     border-radius: 10% 10% 10% 10%;
     font-size: 8rem;
-    background-color: #f9affaa8;
+    background-color: white;
+    padding: 20px;
+    transition: background-color 0.3s ease;
 }
 
 .btn-compare:hover,
 .btn-create:hover {
-    background-color: #F9AFFA;
+    background-color: #f9affa70;
+}
+
+/* Responsive für Tablets */
+@media (max-width: 768px) {
+    .group-home {
+        gap: 1.5rem; /* Weniger Abstand auf Tablets */
+        padding: 15px;
+    }
+
+    .create-route,
+    .compare-route {
+        min-width: 12rem; /* Kleinere Mindestbreite */
+        min-height: 12rem; /* Kleinere Mindesthöhe */
+        font-size: 1.5rem; /* Kleinere Schrift */
+        margin: 0; /* Margins entfernt */
+    }
+
+    .btn-create,
+    .btn-compare {
+        font-size: 5rem; /* Kleinere Buttons */
+        border-radius: 15%; /* Abgerundetere Ecken */
+        padding: 15px;
+    }
+}
+
+/* Responsive für Smartphones */
+@media (max-width: 480px) {
+    .group-home {
+        flex-direction: column; /* Elemente untereinander */
+        gap: 1rem; /* Noch weniger Abstand */
+        padding: 10px;
+    }
+
+    .create-route,
+    .compare-route {
+        min-width: 10rem; /* Noch kleinere Mindestbreite */
+        min-height: 10rem; /* Noch kleinere Mindesthöhe */
+        font-size: 1.2rem; /* Noch kleinere Schrift */
+        width: 100%; /* Volle Breite */
+        max-width: 250px; /* Begrenzte maximale Breite */
+    }
+
+    .btn-create,
+    .btn-compare {
+        font-size: 4rem; /* Noch kleinere Buttons */
+        border-radius: 20%; /* Noch runder */
+        padding: 12px;
+    }
 }

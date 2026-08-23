@@ -5,13 +5,13 @@ import Hamburger from 'hamburger-react'
 
 
 const TITLE_MAP = { /* Die Titel in einer Map speichern für leichten zugang */
-    '/': '',
-    '/about': '- Anleitug -',
-    '/selectcategory': '- Profil anlegen -',
-    '/compare': '- Profile vergleichen -',
-    '/create': '- Prioritätenliste erstellen -',
-    '/results': '- Ergebnisse -',
-    '/resultserror': '- Fehler -',
+    '/': 'Willkommen',
+    '/about': ' Anleitug ',
+    '/selectcategory': ' Profil anlegen ',
+    '/compare': ' Profile vergleichen ',
+    '/create': ' Prioritätenliste erstellen ',
+    '/results': ' Ergebnisse ',
+    '/resultserror': ' Fehler ',
 };
 
 
@@ -30,15 +30,12 @@ function HamburgerComp() {
                 />
             </div>
 
-            
+
             {open && <nav className="nav-openMenu">
                 <a href="about" className="nav-link">Über MovieMingle</a>
                 <a href="/selectcategory" className="nav-link">Profil anlegen</a>
                 <a href="/compare" className="nav-link" handle="title: ">Profile vergleichen</a>
-                <a href="/" className="nav-link-DEV">Willkommen</a>
-                <a href="/create" className="nav-link-DEV">Karte</a>
-                <a href="/results" className="nav-link-DEV">Ergebnisse</a>
-                <a href="/resultserror" className="nav-link-DEV">ERROR keine Ergebnisse sadface</a>
+                <a href="/" className="nav-link-DEV">Start</a>
             </nav>}
         </>
     )
@@ -47,16 +44,17 @@ function HamburgerComp() {
 
 function Header() {
     const location = useLocation();
-    const title = TITLE_MAP[location.pathname] || 'MovieMingle'; // Titel holen 
+    const title = TITLE_MAP[location.pathname] || 'MovieMingle'; // Titel holen
 
     return (
         <header>
-            <h1 className="h1-appName">MovieMingel 
-                <h2 className ="h2-currentSide">{title}</h2> {/*Titel einfügen*/}
+            <h1 className="h1-appName">
+                <a href="/">MovieMingle</a>
+                <h2 className="h2-currentSide">{title}</h2> {/*Titel einfügen*/}
             </h1>
-            
             <HamburgerComp />
         </header>
-    )
+    );
 }
-export default Header
+
+export default Header;

@@ -4,54 +4,142 @@
     justify-content: center;
     flex-direction: column;
     height: 100%;
+    padding: 20px; /* Platz für mobile Geräte */
 }
 
 /* hilfsklasse für links-rechts alignment */
 .group-category {
     display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap; /* Ermöglicht Umbruch bei kleinen Bildschirmen */
+    gap: 1rem;
 }
 
-.explain{
-  display: flex;
-  flex-direction: row;
-  align-content: flex;
-  background-color: #f9affa2c;
-  border-left: 6px solid #F9AFFA;
-  padding: 5px;
+.explain {
+    display: flex;
+    flex-direction: row;
+    background-color: #f9affa2c;
+    border-left: 6px solid #F9AFFA;
+    padding: 5px;
 }
-.checkboxBox{
-  display: flex;
-  padding: 50px;
-  flex-direction: row-reverse;
-  text-align: center;
-  align-items: space-evenly;
+
+.checkboxBox {
+    display: flex;
+    padding: 50px;
+    flex-direction: row-reverse;
+    text-align: center;
+    align-items: space-evenly;
+    flex-wrap: wrap; /* Checkboxen umbrechen bei kleinen Bildschirmen */
+    gap: 1rem;
 }
-.cbx-category{
-  display: block;
-  position: relative;
-  cursor: pointer;
-  font-size: 22px;
-  user-select: none;
+
+.cbx-category {
+    display: block;
+    position: relative;
+    cursor: pointer;
+    font-size: 22px;
+    user-select: none;
 }
 
 .cbx-category input {
-  position: absolute;
-  opacity: 0;
-  cursor: pointer;
-  height: 0;
-  width: 0;
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+    height: 0;
+    width: 0;
 }
 
-.btn-next{
-  display: flex;
-  flex-grow: 0; /* <-- flex grow, damit der button wächst:: brauche ich hier... nicht? */
-
-    border-radius: 10% 10% 10% 10%;
-    font-size: 2rem;
-    background-color: #f9affaa8;
-
+.btn-next {
+    display: inline-block;
+    padding: 12px 40px;
+    background: #F9AFFA;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(92, 30, 173, 0.25);
+    letter-spacing: 0.5px;
+    margin: 0 auto; /* Zentriert den Button horizontal */
 }
 
-.btn-next:hover{
-  background-color: #F9AFFA;
+.btn-next:hover {
+    background: #5D1EAD;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(92, 30, 173, 0.35);
+}
+
+.btn-next:active {
+    transform: translateY(0px);
+    box-shadow: 0 2px 8px rgba(92, 30, 173, 0.2);
+}
+
+/* Responsive für Tablets */
+@media (max-width: 768px) {
+    .stack-category {
+        padding: 15px;
+    }
+
+    .group-category {
+        gap: 0.8rem;
+    }
+
+    .checkboxBox {
+        padding: 30px;
+        gap: 0.8rem;
+    }
+
+    .cbx-category {
+        font-size: 18px;
+    }
+
+    .btn-next {
+        padding: 10px 30px;
+        font-size: 0.9rem;
+        border-radius: 20px;
+        margin: 0 auto; /* Zentriert den Button horizontal */
+    }
+}
+
+/* Responsive für Smartphones */
+@media (max-width: 480px) {
+    .stack-category {
+        padding: 10px;
+        height: auto; /* Höhe automatisch anpassen */
+    }
+
+    .group-category {
+        flex-direction: column; /* Elemente untereinander */
+        gap: 0.5rem;
+    }
+
+    .explain {
+        flex-direction: column; /* Text untereinander */
+        border-left-width: 4px;
+        padding: 4px 8px;
+        font-size: 0.9rem;
+    }
+
+    .checkboxBox {
+        padding: 20px;
+        flex-direction: column; /* Checkboxen untereinander */
+        gap: 0.5rem;
+        align-items: center;
+    }
+
+    .cbx-category {
+        font-size: 16px;
+    }
+
+    .btn-next {
+        padding: 8px 24px;
+        font-size: 0.8rem;
+        border-radius: 18px;
+        width: 100%; /* Button volle Breite auf Smartphones */
+        max-width: 200px;
+        margin: 0 auto; /* Zentriert den Button horizontal */
+    }
 }

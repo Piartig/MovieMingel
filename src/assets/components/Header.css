@@ -20,6 +20,11 @@ header {
   border-radius: 0% 0% 15% 15%;
 }
 
+.h1-appName a{
+    text-decoration: none;
+  color: rgb(253, 252, 252);
+}
+
 .h2-currentSide{
   font-size: 18px;
   text-align: center;

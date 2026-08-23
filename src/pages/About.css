@@ -1,25 +1,26 @@
 .content-about {
     min-height: 70vh;
+    padding: 20px; /* Etwas Platz fuer mobile Geraete */
 }
 
-/* hilfsklasse für links-rechts alignment */
+/* hilfsklasse fuer links-rechts alignment */
 .group-about {
     display: flex;
+    flex-wrap: wrap; /* Ermoeglicht Umbruch bei kleinen Bildschirmen */
+    justify-content: center;
+    gap: 1.5rem;
 }
 
-/* hilfsklasse für oben-unten alignment */
+/* hilfsklasse fuer oben-unten alignment */
 .stack-about {
     display: flex;
     justify-content: center;
     flex-direction: column;
-
     gap: 2.5rem;
 }
 
-
-.instruction{
+.instruction {
     width: 100%;
-
     display: flex;
     flex-direction: column;
     text-align: center;
@@ -28,4 +29,51 @@
     border-left: 6px solid #F9AFFA;
     padding: 5px;
     align-items: flex-start;
+}
+
+/* Responsive fuer Tablets */
+@media (max-width: 768px) {
+    .content-about {
+        min-height: 60vh;
+        padding: 15px;
+    }
+
+    .group-about {
+        gap: 1rem;
+    }
+
+    .stack-about {
+        gap: 2rem;
+    }
+
+    .instruction {
+        font-size: 1rem;
+        padding: 4px 10px;
+        border-left-width: 4px;
+    }
+}
+
+/* Responsive fuer Smartphones */
+@media (max-width: 480px) {
+    .content-about {
+        min-height: 50vh;
+        padding: 10px;
+    }
+
+    .group-about {
+        flex-direction: column; /* Elemente untereinander */
+        gap: 0.8rem;
+        align-items: center;
+    }
+
+    .stack-about {
+        gap: 1.5rem;
+    }
+
+    .instruction {
+        font-size: 0.9rem;
+        padding: 3px 8px;
+        border-left-width: 3px;
+        text-align: left; /* Bessere Lesbarkeit auf kleinen Bildschirmen */
+    }
 }
