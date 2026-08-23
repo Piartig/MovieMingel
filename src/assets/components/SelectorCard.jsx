@@ -133,8 +133,8 @@ function SelectorCard() {
   return (
     <div>
       <div className={`flip-card border${isFlipped ? ' is-flipped' : ''}`} id="card">
-        <div className="flip-card-inner border">
-          <div className="flip-card-front border">
+        <div className="flip-card-inner">
+          <div className="flip-card-front">
             <div className="card-layout">
               <button className="btn-rotate" id="rotate-front" onClick={toggleFlip}>
                 ↻
@@ -161,7 +161,7 @@ function SelectorCard() {
             </div>
           </div>
 
-          <div className="flip-card-back border">
+          <div className="flip-card-back">
             <div className="card-layout">
               <button className="btn-rotate" id="rotate-back" onClick={toggleFlip}>
                 ↺
@@ -185,7 +185,7 @@ function SelectorCard() {
                       </a>
                     </h3>
 
-                    <h4 className="movie-overview">
+                    <p className="movie-overview">
                       {currentMovie.overview ? (
                         currentMovie.overview
                       ) : (
@@ -197,7 +197,7 @@ function SelectorCard() {
                           Beschreibung Suchen
                         </a>
                       )}
-                    </h4>
+                    </p>
                   </div>
                 )}
               </div>

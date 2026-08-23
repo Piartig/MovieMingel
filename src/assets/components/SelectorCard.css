@@ -5,7 +5,6 @@
     width: 250px;
     border: 1px solid #f1f1f1;
     perspective: 1000px;
-    /* Remove this if you don't want the 3D effect */
 }
 
 /* This container is needed to position the front and back side */
@@ -49,25 +48,33 @@
 }
 
 .flip-card-front {
-    background-color: #a6ff5d;
-    color: black;
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 3px 2px 1px 3px #5c1eadbb;
     height: 300px;
     width: 250px;
-    border: 1px;
-    border-radius: 15px;
+
     display: flex;
 }
 
 .flip-card-back {
     transform: rotateY(180deg);
-    background-color: #ff7220;
-    color: black;
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 3px 2px 1px 3px #5c1eadbb;
     height: 300px;
     width: 250px;
-    border: 1px;
-    border-radius: 15px;
     display: flex;
 }
+
+.flip-card-back p{
+    border: 1px dotted #070707;  /*TODO: MAKE IT BETTA */
+    margin-top: 1rem;
+}
+
+
 
 .youtube-href:link, .youtube-href:visited{
   display: inline-block;
@@ -114,14 +121,15 @@
     border: 0px;
     height: 25px;
     width: 25px;
+    
 
-    position: absolute;
-    left: 5px;
+    position: fixed;
+    left: 0px;
     top: 0px;
 }
 
 :is(.btn-yes, .btn-no, .btn-rotate):hover {
-    color: #f1f1f1;
+    color: #F9AFFA;
 }
 
 
@@ -134,18 +142,24 @@
 
 .filmimg-front{
     width: 150px;
+    border-radius: 8px;
+    box-shadow: 1px 2px 3px 0.5px #f9affa8a;
 }
 
 .filmimg-back{
     width: 50px;
+    border-radius: 8px;
+    box-shadow: 1px 2px 3px #f9affa8a;
+    transform: scale(1.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-.border {
+/*.border {
     border-color: grey;
     border: 1px;
     border-style: dotted;
     border-width: 0.5px;
-}
+}*/
 
 button,
 img {
