@@ -47,6 +47,7 @@ header {
   height: auto;
   border-radius: 0% 0% 0% 20%;
   background: #f9affa8a;
+  backdrop-filter: blur(2px);
   padding: 80px 20px 20px 20px;
   display: flex;
   flex-direction: column;

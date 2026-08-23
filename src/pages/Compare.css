@@ -147,24 +147,24 @@
 
 /* Responsive */
 @media (max-width: 1200px) {
-    .stack {
+    .stack-compare {
         grid-template-columns: repeat(4, 1fr);
     }
 }
 
 @media (max-width: 992px) {
-    .stack {
+    .stack-compare {
         grid-template-columns: repeat(3, 1fr);
         gap: 1.5rem;
     }
 }
 
 @media (max-width: 768px) {
-    .content {
+    .content-compare {
         max-width: 95%;
     }
 
-    .stack {
+    .stack-compare {
         grid-template-columns: repeat(2, 1fr);
         gap: 1rem;
     }
@@ -175,7 +175,7 @@
 }
 
 @media (max-width: 480px) {
-    .stack {
+    .stack-compare {
         grid-template-columns: 1fr;
     }
 }

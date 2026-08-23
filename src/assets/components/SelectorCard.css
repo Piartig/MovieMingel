@@ -1,9 +1,12 @@
+.posterbild-front{
+    margin-bottom: 10px;
+}
 /* The flip card container - set the width and height to whatever you want. We have added the border property to demonstrate that the flip itself goes out of the box on hover (remove perspective if you don't want the 3D effect */
 .flip-card {
     background-color: transparent;
     height: 300px;
     width: 250px;
-    border: 1px solid #f1f1f1;
+    /*border: 1px solid #f1f1f1;*/
     perspective: 1000px;
 }
 
@@ -70,8 +73,9 @@
 }
 
 .flip-card-back p{
-    border: 1px dotted #070707;  /*TODO: MAKE IT BETTA */
+    text-align: justify;
     margin-top: 1rem;
+    padding: 5px;
 }
 
 
@@ -97,8 +101,8 @@
     width: 25px;
 
     position: fixed;
-    right: 5px;
-    bottom: 5px;
+    right: 10px;
+    bottom: 10px;
 }
 
 .btn-no {
@@ -110,8 +114,9 @@
     width: 25px;
 
     position: fixed;
-    left: 5px;
-    bottom: 5px;
+    left: 10px;
+    bottom: 10px;
+    
 }
 
 .btn-rotate {
