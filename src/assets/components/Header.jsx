@@ -6,7 +6,7 @@ import Hamburger from 'hamburger-react'
 
 const TITLE_MAP = { /* Die Titel in einer Map speichern für leichten zugang */
     '/': 'Willkommen',
-    '/about': ' Anleitug ',
+    '/about': ' Anleitung ',
     '/selectcategory': ' Profil anlegen ',
     '/compare': ' Profile vergleichen ',
     '/create': ' Prioritätenliste erstellen ',
@@ -32,10 +32,11 @@ function HamburgerComp() {
 
 
             {open && <nav className="nav-openMenu">
+                <a href="/" className="nav-link-DEV">Start</a>
                 <a href="about" className="nav-link">Über MovieMingle</a>
                 <a href="/selectcategory" className="nav-link">Profil anlegen</a>
                 <a href="/compare" className="nav-link" handle="title: ">Profile vergleichen</a>
-                <a href="/" className="nav-link-DEV">Start</a>
+                
             </nav>}
         </>
     )
