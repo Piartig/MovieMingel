@@ -105,7 +105,7 @@ function SelectorCard() {
     const url = URL.createObjectURL(blob); // Temporäre url auf das Objekt
     const link = document.createElement('a'); // a-Tag link
     link.href = url; // Verweisung auf die Blob-url
-    link.download = `liked_list_${number}.json`; //Navigiert nicht, sondern lädt rundter +  random-Number um die Dateien nicht Umbennenen zu müssen und trotzdem zuweisbare Dateien zu haben
+    link.download = `liked_list_${number}.json`; // Navigiert nicht, sondern lädt rundter +  random-Number um die Dateien nicht Umbennenen zu müssen und trotzdem zuweisbare Dateien zu haben
     document.body.appendChild(link) // appendChild setzt es zum Ende von Body, für DOM
 
     // Download starten
