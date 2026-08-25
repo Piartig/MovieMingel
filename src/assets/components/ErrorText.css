@@ -1,0 +1,32 @@
+.content-error {
+    min-height: 70vh;
+    padding: 20px; /* Etwas Platz fuer mobile Geraete */
+}
+
+/* hilfsklasse fuer links-rechts alignment */
+.group-error {
+    display: flex;
+    flex-wrap: wrap; /* Ermoeglicht Umbruch bei kleinen Bildschirmen */
+    justify-content: center;
+    gap: 1.5rem;
+}
+
+/* hilfsklasse fuer oben-unten alignment */
+.stack-error {
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    gap: 2.5rem;
+}
+
+.error-div {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    font-size: 1.2rem;
+    background-color: #f9affa2c;
+    border-left: 6px solid #F9AFFA;
+    padding: 5px;
+    align-items: flex-start;
+}

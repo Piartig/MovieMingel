@@ -11,7 +11,6 @@ const TITLE_MAP = { /* Die Titel in einer Map speichern für leichten zugang */
     '/compare': ' Profile vergleichen ',
     '/create': ' Prioritätenliste erstellen ',
     '/results': ' Ergebnisse ',
-    '/resultserror': ' Fehler ',
 };
 
 

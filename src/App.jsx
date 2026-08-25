@@ -5,7 +5,6 @@ import Home from './pages/Home';
 import Compare from './pages/Compare';
 import SelectCategory from './pages/SelectCategory';
 import Results from './pages/Results';
-import ResultsERROR from './pages/ResultsERROR';
 import CreateProfile from './pages/CreateProfile';
 
 
@@ -21,7 +20,6 @@ function App() {
           <Route path="/selectcategory" element={<SelectCategory />} />
           <Route path="/create" element={<CreateProfile />} />
           <Route path="/results" element={<Results />} />
-          <Route path="/resultserror" element={<ResultsERROR />} />
         </Route>
       </Routes>
     </Router>

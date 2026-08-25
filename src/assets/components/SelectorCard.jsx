@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom';
+import ErrorText from './ErrorText';
 import './SelectorCard.css'
 
 function SelectorCard() {
@@ -13,7 +14,6 @@ function SelectorCard() {
   const navigate = useNavigate(); // Zur Weiterleitung, wenn /create aufgerufen wird
   const { activeGenres } = location.state || {}; // Übergabe von "selectcategory"
   const [isDone, setIsDone] = useState(false); // Abfrage zur Beendung
-
 
   function toggleFlip() {
     setIsFlipped((prev) => !prev)
@@ -58,8 +58,24 @@ function SelectorCard() {
 
 
       } catch (error) {
+        const showError = true;
         console.error("Ladefehler: ", error);
 
+    // Wenn der Ladefehler auftritt 
+    function handleError() {
+        return (
+            <>
+                <ErrorText
+                    text="Verbindungsfehler, überprüfe die Verfügbarkeit der API"></ErrorText>
+                
+            </>
+        )
+    };
+
+    // Wenn Bedingung erfüllt, nur handleError rendern
+    if (showError) {
+        return handleError();
+    }
       }
     };
 

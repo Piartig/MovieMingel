@@ -1,8 +1,8 @@
 import './Compare.css'
 import { useRef, useState } from 'react';
-import { useNavigate } from 'react-router-dom'; 
 import Header from '../assets/components/Header';
 import Footer from '../assets/components/Footer';
+import ErrorText from '../assets/components/ErrorText';
 
 function Compare() {
     const genreDE = { // Die Titel auf Deutsch für die Anzeige
@@ -17,7 +17,6 @@ function Compare() {
     const [filesSelected, setFilesSelected] = useState([]);
     const [waiting, setWaiting] = useState([]);
     const [matchingMovies, setMatchingMovies] = useState([]);
-    const navigate = useNavigate(); // Zur Weiterleitung, wenn es keine Ergebnisse gibt
 
     const inputFileRef = useRef(null); // Wird mithilfe von JSX and ref übergeben
     const btnUploadRef = useRef(null);
@@ -108,66 +107,79 @@ function Compare() {
         return matchingMovies;
     }
 
-    // Wenn keine gemeinsamen Filme gefunden wurden, weiterleiten
-    const handleNoMatches = () => {
-        navigate('/resultserror');
+    // Wenn keine gemeinsamen Filme gefunden wurden, Information und Tipp
+    function handleNoMatches() {
+        return (
+            <>
+                <Header />
+                <ErrorText
+                    text="Keine Matches gefunden, starte den nächsten Versuch evtl. mit mehr Kategorien"></ErrorText>
+                <Footer />
+            </>
+        )
     };
 
-    return (
-    <>
-        <Header />
-        <div className="content">
-            <div className="content-compare">
-                {/* Nur anzeigen wenn keine Ergebnisse da sind */}
-                {matchingMovies.length === 0 && (
-                    <label>
-                        <div>{status}</div>
-                        <div>{waiting ? <p>📤</p> : <p> </p>}</div>
-                        <input 
-                            className ="in-upload"
-                            type="file"
-                            ref={inputFileRef}
-                            onChange={fileChangeHandler}
-                            multiple
-                            accept=".json"
-                        />
-                        <button
-                            ref={btnUploadRef}
-                            onClick={uploadHandler}
-                            disabled={filesSelected.length === 0}
-                        >
-                            Hochladen
-                        </button>
-                    </label>
-                )}
+    // Prüfen ob die Bedingung für "keine Matches" erfüllt ist
+    const showNoMatches = matchingMovies.length === 0 && !waiting && filesSelected.length > 0;
 
-                <div className="results">
-                    {matchingMovies.length > 0 ? (
-                        <div className="stack-compare" >
-                            <h2>Gemeinsame Filme ({matchingMovies.length})</h2>
-                            {matchingMovies.map((film, index) => (
-                                <div className="group-compare" key={index}>
-                                    {film.img && (
-                                        <img
-                                            src={`https://image.tmdb.org/t/p/w500${film.img}`}
-                                            alt={film.title || film.name}
-                                        />
-                                    )}
-                                    <h3>{film.title || film.name}</h3>
-                                    <p>{genreDE[film.rating]}</p>
-                                    {film.rating && <p>Bewertung: {film.rating.toFixed(1)}</p>}
-                                </div>
-                            ))}
-                        </div>
-                    ) : matchingMovies.length === 0 && !waiting && filesSelected.length > 0 ? (
-                        <button onClick={handleNoMatches}>Keine gemeinsamen Filme gefunden - Weiter</button>
-                    ) : null}
+    // Wenn Bedingung erfüllt, nur handleNoMatches rendern
+    if (showNoMatches) {
+        return handleNoMatches();
+    }
+    
+    return (
+        <>
+            <Header />
+            <div className="content">
+                <div className="content-compare">
+                    {/* Nur anzeigen wenn keine Ergebnisse da sind */}
+                    {matchingMovies.length === 0 && (
+                        <label>
+                            <div>{status}</div>
+                            <div>{waiting ? <p>📤</p> : <p> </p>}</div>
+                            <input
+                                className="in-upload"
+                                type="file"
+                                ref={inputFileRef}
+                                onChange={fileChangeHandler}
+                                multiple
+                                accept=".json"
+                            />
+                            <button
+                                ref={btnUploadRef}
+                                onClick={uploadHandler}
+                                disabled={filesSelected.length === 0}
+                            >
+                                Hochladen
+                            </button>
+                        </label>
+                    )}
+
+                    <div className="results">
+                        {matchingMovies.length > 0 ? (
+                            <div className="stack-compare" >
+                                <h2>Gemeinsame Filme ({matchingMovies.length})</h2>
+                                {matchingMovies.map((film, index) => (
+                                    <div className="group-compare" key={index}>
+                                        {film.img && (
+                                            <img
+                                                src={`https://image.tmdb.org/t/p/w500${film.img}`}
+                                                alt={film.title || film.name}
+                                            />
+                                        )}
+                                        <h3>{film.title || film.name}</h3>
+                                        <p>{genreDE[film.rating]}</p>
+                                        {film.rating && <p>Bewertung: {film.rating.toFixed(1)}</p>}
+                                    </div>
+                                ))}
+                            </div>
+                        ) : null}
+                    </div>
                 </div>
             </div>
-        </div>
-        <Footer />
-    </>
-);
+            <Footer />
+        </>
+    );
 }
 
 export default Compare;
