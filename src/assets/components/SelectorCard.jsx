@@ -61,21 +61,21 @@ function SelectorCard() {
         const showError = true;
         console.error("Ladefehler: ", error);
 
-    // Wenn der Ladefehler auftritt 
-    function handleError() {
-        return (
+        // Wenn der Ladefehler auftritt 
+        function handleError() {
+          return (
             <>
-                <ErrorText
-                    text="Verbindungsfehler, überprüfe die Verfügbarkeit der API"></ErrorText>
-                
-            </>
-        )
-    };
+              <ErrorText
+                text="Verbindungsfehler, überprüfe die Verfügbarkeit der API"></ErrorText>
 
-    // Wenn Bedingung erfüllt, nur handleError rendern
-    if (showError) {
-        return handleError();
-    }
+            </>
+          )
+        };
+
+        // Wenn Bedingung erfüllt, nur handleError rendern
+        if (showError) {
+          return handleError();
+        }
       }
     };
 
