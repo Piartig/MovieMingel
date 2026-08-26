@@ -26,7 +26,7 @@ function About() {
         <>
             <strong>4. Vergleichen & Ergebnis</strong>
             <br />
-            öffnen Sie „Profile vergleichen“, lädt bis zu 5 Profil-Dateien hoch
+            öffnen Sie „Profile vergleichen“, lädt bis zu 6 Profil-Dateien hoch
             und startet den Abgleich!
             <br />
             <br />

@@ -20,7 +20,7 @@ function Compare() {
 
     const inputFileRef = useRef(null); // Wird mithilfe von JSX and ref übergeben
     const btnUploadRef = useRef(null);
-    const fileMax = 5; // Maximal nur 5 
+    const fileMax = 6; // Maximal nur 6
 
     // Upload-Funktion
     const uploadHandler = () => {
@@ -70,7 +70,7 @@ function Compare() {
         const files = Array.from(event.target.files); // Dateien zu einer Liste (fakearray)
         setMatchingMovies([]);
 
-        if (files.length > fileMax || !files.every(file => file.name.endsWith('.json'))) { // Prüfung ob es eine Json-Datei ist und max 5 
+        if (files.length > fileMax || !files.every(file => file.name.endsWith('.json'))) { // Prüfung ob es eine Json-Datei ist und max 6 
             setStatus('Max. ' + fileMax + ' JSON-Dateien'); // Fehlermeldung
             setFilesSelected([]); // Leeren
             if (inputFileRef.current) {
@@ -130,7 +130,6 @@ function Compare() {
     return (
         <>
             <Header />
-            <div className="content">
                 <div className="content-compare">
                     {/* Nur anzeigen wenn keine Ergebnisse da sind */}
                     {matchingMovies.length === 0 && (
@@ -176,7 +175,6 @@ function Compare() {
                         ) : null}
                     </div>
                 </div>
-            </div>
             <Footer />
         </>
     );
