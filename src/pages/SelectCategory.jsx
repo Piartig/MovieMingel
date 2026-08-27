@@ -6,7 +6,6 @@ import { useNavigate } from 'react-router-dom';
 
 function SelectCategory() {
     const navigator = useNavigate();
-    
     const [checkbox, setCheckboxed] = useState({
         action: false,
         drama: false,
@@ -33,18 +32,17 @@ function SelectCategory() {
 
     const nextPageHandler = () => {
         const selectedGenres = Object.keys(checkbox).filter(key => checkbox[key]);
-        
+
         if (selectedGenres.length < 2) {
             alert('Bitte wähle mindestens zwei Kategorien aus!'); // TODO: AKTIVIEREN !! DEAKTIVIER WÄHREND DES ENTWICKELNS ANMACHEN
             return;
-        } 
- 
-        
-        navigator('/create', { 
-            state: { 
+        }
+
+        navigator('/create', {
+            state: {
                 selectedCategories: checkbox,
                 activeGenres: selectedGenres
-            } 
+            }
         });
     };
 
@@ -60,7 +58,7 @@ function SelectCategory() {
                         {Object.keys(checkbox).map((key) => (
                             <label key={key} className="checkboxBox">
                                 <input
-                                    className = "cbx-category"
+                                    className="cbx-category"
                                     type="checkbox"
                                     name={key}
                                     checked={checkbox[key]}

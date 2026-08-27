@@ -1,7 +1,8 @@
-.posterbild-front{
+.posterbild-front {
     margin-bottom: 10px;
 }
-/* The flip card container - set the width and height to whatever you want. We have added the border property to demonstrate that the flip itself goes out of the box on hover (remove perspective if you don't want the 3D effect */
+
+/* The flip card container */
 .flip-card {
     background-color: transparent;
     height: 300px;
@@ -10,7 +11,7 @@
     perspective: 1000px;
 }
 
-/* This container is needed to position the front and back side */
+/* position the front and back side */
 .flip-card-inner {
     position: relative;
     width: 100%;
@@ -46,7 +47,7 @@
     justify-content: center;
 }
 
-.scrollhide::-webkit-scrollbar{
+.scrollhide::-webkit-scrollbar {
     display: none;
 }
 
@@ -71,23 +72,23 @@
     display: flex;
 }
 
-.flip-card-back p{
+.flip-card-back p {
     text-align: justify;
     margin-top: 1rem;
     padding: 5px;
 }
 
-
-.youtube-href:link, .youtube-href:visited{
-  display: inline-block;
-  padding: 2px 2px;
-  background-color: #ff0000;
-  color: #ffffff;
-  text-decoration: none;
-  border-radius: 4px;
-  font-weight: bold;
-  font-size: xx-small;
-  cursor: pointer;
+.youtube-href:link,
+.youtube-href:visited {
+    display: inline-block;
+    padding: 2px 2px;
+    background-color: #ff0000;
+    color: #ffffff;
+    text-decoration: none;
+    border-radius: 4px;
+    font-weight: bold;
+    font-size: xx-small;
+    cursor: pointer;
 }
 
 .btn-yes {
@@ -114,7 +115,7 @@
     position: fixed;
     left: 10px;
     bottom: 10px;
-    
+
 }
 
 .btn-rotate {
@@ -124,7 +125,7 @@
     border: 0px;
     height: 25px;
     width: 25px;
-    
+
 
     position: fixed;
     left: 0px;
@@ -135,7 +136,6 @@
     color: #F9AFFA;
 }
 
-
 .movie-information-front {
     display: flex;
     flex-direction: row;
@@ -143,13 +143,13 @@
     width: 100%;
 }
 
-.filmimg-front{
+.filmimg-front {
     width: 150px;
     border-radius: 8px;
     box-shadow: 1px 2px 3px 0.5px #f9affa8a;
 }
 
-.filmimg-back{
+.filmimg-back {
     width: 50px;
     border-radius: 8px;
     box-shadow: 1px 2px 3px #f9affa8a;
@@ -157,7 +157,7 @@
     transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-/*.border {
+/*.border { // Für Development
     border-color: grey;
     border: 1px;
     border-style: dotted;
@@ -169,15 +169,15 @@ img {
     user-select: none;
 }
 
-.remaining{
+.remaining {
     display: flex;
     flex-direction: row;
     justify-content: center;
     margin-top: 5px;
-    
+
 }
 
-/* Responsive fuer Tablets */
+/* Responsive small */
 @media (max-width: 768px) {
     .flip-card {
         height: 280px;
@@ -208,7 +208,7 @@ img {
     }
 }
 
-/* Responsive fuer Smartphones */
+/* Responsive smallsmall */
 @media (max-width: 480px) {
     .flip-card {
         height: 260px;

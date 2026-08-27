@@ -1,12 +1,14 @@
 .content-error {
     min-height: 70vh;
-    padding: 20px; /* Etwas Platz fuer mobile Geraete */
+    padding: 20px;
+    /* Etwas Platz fuer mobile Geraete */
 }
 
 /* hilfsklasse fuer links-rechts alignment */
 .group-error {
     display: flex;
-    flex-wrap: wrap; /* Ermoeglicht Umbruch bei kleinen Bildschirmen */
+    flex-wrap: wrap;
+    /* Ermoeglicht Umbruch bei kleinen Bildschirmen */
     justify-content: center;
     gap: 1.5rem;
 }

@@ -3,7 +3,6 @@ import { useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import Hamburger from 'hamburger-react'
 
-
 const TITLE_MAP = { /* Die Titel in einer Map speichern für leichten zugang */
     '/': 'Willkommen',
     '/about': ' Anleitung ',
@@ -12,7 +11,6 @@ const TITLE_MAP = { /* Die Titel in einer Map speichern für leichten zugang */
     '/create': ' Prioritätenliste erstellen ',
     '/results': ' Ergebnisse ',
 };
-
 
 function HamburgerComp() {
     const [open, setOpen] = useState(false);
@@ -35,12 +33,11 @@ function HamburgerComp() {
                 <a href="about" className="nav-link">Über MovieMingle</a>
                 <a href="/selectcategory" className="nav-link">Profil anlegen</a>
                 <a href="/compare" className="nav-link" handle="title: ">Profile vergleichen</a>
-                
+
             </nav>}
         </>
     )
 }
-
 
 function Header() {
     const location = useLocation();

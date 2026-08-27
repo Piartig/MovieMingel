@@ -4,7 +4,8 @@
     justify-content: center;
     flex-direction: column;
     height: 100%;
-    padding: 20px; /* Platz für mobile Geräte */
+    padding: 20px;
+    /* Platz für mobile Geräte */
 }
 
 /* hilfsklasse für links-rechts alignment */
@@ -12,7 +13,8 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    flex-wrap: wrap; /* Ermöglicht Umbruch bei kleinen Bildschirmen */
+    flex-wrap: wrap;
+    /* Ermöglicht Umbruch bei kleinen Bildschirmen */
     gap: 1rem;
 }
 
@@ -30,7 +32,8 @@
     flex-direction: row-reverse;
     text-align: center;
     align-items: space-evenly;
-    flex-wrap: wrap; /* Checkboxen umbrechen bei kleinen Bildschirmen */
+    flex-wrap: wrap;
+    /* Checkboxen umbrechen bei kleinen Bildschirmen */
     gap: 1rem;
 }
 
@@ -63,7 +66,8 @@
     transition: all 0.3s ease;
     box-shadow: 0 4px 12px rgba(92, 30, 173, 0.25);
     letter-spacing: 0.5px;
-    margin: 0 auto; /* Zentriert den Button horizontal */
+    margin: 0 auto;
+    /* Zentriert den Button horizontal */
 }
 
 .btn-next:hover {
@@ -100,7 +104,8 @@
         padding: 10px 30px;
         font-size: 0.9rem;
         border-radius: 20px;
-        margin: 0 auto; /* Zentriert den Button horizontal */
+        margin: 0 auto;
+        /* Zentriert den Button horizontal */
     }
 }
 
@@ -108,16 +113,19 @@
 @media (max-width: 480px) {
     .stack-category {
         padding: 10px;
-        height: auto; /* Höhe automatisch anpassen */
+        height: auto;
+        /* Höhe automatisch anpassen */
     }
 
     .group-category {
-        flex-direction: column; /* Elemente untereinander */
+        flex-direction: column;
+        /* Elemente untereinander */
         gap: 0.5rem;
     }
 
     .explain {
-        flex-direction: column; /* Text untereinander */
+        flex-direction: column;
+        /* Text untereinander */
         border-left-width: 4px;
         padding: 4px 8px;
         font-size: 0.9rem;
@@ -125,7 +133,8 @@
 
     .checkboxBox {
         padding: 20px;
-        flex-direction: column; /* Checkboxen untereinander */
+        flex-direction: column;
+        /* Checkboxen untereinander */
         gap: 0.5rem;
         align-items: center;
     }
@@ -138,8 +147,10 @@
         padding: 8px 24px;
         font-size: 0.8rem;
         border-radius: 18px;
-        width: 100%; /* Button volle Breite auf Smartphones */
+        width: 100%;
+        /* Button volle Breite auf Smartphones */
         max-width: 200px;
-        margin: 0 auto; /* Zentriert den Button horizontal */
+        margin: 0 auto;
+        /* Zentriert den Button horizontal */
     }
 }

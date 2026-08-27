@@ -5,7 +5,7 @@ import Footer from '../assets/components/Footer';
 import ErrorText from '../assets/components/ErrorText';
 
 function Compare() {
-    const genreDE = { // Die Titel auf Deutsch für die Anzeige
+    const genreDE = { // DE-Titel für die Anzeige
         'action': 'Aktion',
         'drama': 'Drama',
         'comedy': 'Komödie',
@@ -67,10 +67,10 @@ function Compare() {
 
     // Dateiauswahl
     const fileChangeHandler = (event) => {
-        const files = Array.from(event.target.files); // Dateien zu einer Liste (fakearray)
+        const files = Array.from(event.target.files); // Dateien => Liste 
         setMatchingMovies([]);
 
-        if (files.length > fileMax || !files.every(file => file.name.endsWith('.json'))) { // Prüfung ob es eine Json-Datei ist und max 6 
+        if (files.length > fileMax || !files.every(file => file.name.endsWith('.json'))) { // Json-Datei? Maximal 6?
             setStatus('Max. ' + fileMax + ' JSON-Dateien'); // Fehlermeldung
             setFilesSelected([]); // Leeren
             if (inputFileRef.current) {
@@ -84,14 +84,14 @@ function Compare() {
     };
 
     function compareAll(allData) {
-        if (!Array.isArray(allData) || allData.length === 0) return null; // Überprüfung ob die Daten leer sind
+        if (!Array.isArray(allData) || allData.length === 0) return null; // Leere Daten?
 
         // Extrahiere alle likedMovies Listen im richtigen Format
         const moviesLists = allData.map(item =>
             Array.isArray(item?.data) ? item.data : (item?.data?.likedMovies || [])
         );
 
-        const currentSmallest = moviesLists.reduce((smallest, next) => { // Die Basis ist die kleinste Liste
+        const currentSmallest = moviesLists.reduce((smallest, next) => { // Kleinste Liste als Basis
             return next.length < smallest.length ? next : smallest;
         }, moviesLists[0]);
 
@@ -126,55 +126,55 @@ function Compare() {
     if (showNoMatches) {
         return handleNoMatches();
     }
-    
+
     return (
         <>
             <Header />
-                <div className="content-compare">
-                    {/* Nur anzeigen wenn keine Ergebnisse da sind */}
-                    {matchingMovies.length === 0 && (
-                        <label>
-                            <div>{status}</div>
-                            <div>{waiting ? <p>📤</p> : <p> </p>}</div>
-                            <input
-                                className="in-upload"
-                                type="file"
-                                ref={inputFileRef}
-                                onChange={fileChangeHandler}
-                                multiple
-                                accept=".json"
-                            />
-                            <button
-                                ref={btnUploadRef}
-                                onClick={uploadHandler}
-                                disabled={filesSelected.length === 0}
-                            >
-                                Hochladen
-                            </button>
-                        </label>
-                    )}
+            <div className="content-compare">
+                {/* Nur anzeigen wenn keine Ergebnisse da sind */}
+                {matchingMovies.length === 0 && (
+                    <label>
+                        <div>{status}</div>
+                        <div>{waiting ? <p>📤</p> : <p> </p>}</div>
+                        <input
+                            className="in-upload"
+                            type="file"
+                            ref={inputFileRef}
+                            onChange={fileChangeHandler}
+                            multiple
+                            accept=".json"
+                        />
+                        <button
+                            ref={btnUploadRef}
+                            onClick={uploadHandler}
+                            disabled={filesSelected.length === 0}
+                        >
+                            Hochladen
+                        </button>
+                    </label>
+                )}
 
-                    <div className="results">
-                        {matchingMovies.length > 0 ? (
-                            <div className="stack-compare" >
-                                <h2>Gemeinsame Filme ({matchingMovies.length})</h2>
-                                {matchingMovies.map((film, index) => (
-                                    <div className="group-compare" key={index}>
-                                        {film.img && (
-                                            <img
-                                                src={`https://image.tmdb.org/t/p/w500${film.img}`}
-                                                alt={film.title || film.name}
-                                            />
-                                        )}
-                                        <h3>{film.title || film.name}</h3>
-                                        <p>{genreDE[film.rating]}</p>
-                                        {film.rating && <p>Bewertung: {film.rating.toFixed(1)}</p>}
-                                    </div>
-                                ))}
-                            </div>
-                        ) : null}
-                    </div>
+                <div className="results">
+                    {matchingMovies.length > 0 ? (
+                        <div className="stack-compare" >
+                            <h2>Gemeinsame Filme ({matchingMovies.length})</h2>
+                            {matchingMovies.map((film, index) => (
+                                <div className="group-compare" key={index}>
+                                    {film.img && (
+                                        <img
+                                            src={`https://image.tmdb.org/t/p/w500${film.img}`}
+                                            alt={film.title || film.name}
+                                        />
+                                    )}
+                                    <h3>{film.title || film.name}</h3>
+                                    <p>{genreDE[film.rating]}</p>
+                                    {film.rating && <p>Bewertung: {film.rating.toFixed(1)}</p>}
+                                </div>
+                            ))}
+                        </div>
+                    ) : null}
                 </div>
+            </div>
             <Footer />
         </>
     );

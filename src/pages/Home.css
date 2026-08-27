@@ -1,10 +1,12 @@
 /* hilfsklasse für links-rechts alignment */
 .group-home {
     display: flex;
-    flex-wrap: wrap; /* Ermöglicht Umbruch bei kleinen Bildschirmen */
+    flex-wrap: wrap;
+    /* Ermöglicht Umbruch bei kleinen Bildschirmen */
     justify-content: center;
     align-items: center;
-    gap: 2rem; /* Abstand zwischen den Elementen */
+    gap: 2rem;
+    /* Abstand zwischen den Elementen */
     padding: 20px;
 }
 
@@ -23,8 +25,10 @@
     font-size: 2rem;
     min-width: 16rem;
     min-height: 16rem;
-    flex: 1 1 auto; /* Ermöglicht gleichmäßige Skalierung */
-    max-width: 300px; /* Verhindert zu breites Wachsen */
+    flex: 1 1 auto;
+    /* Ermöglicht gleichmäßige Skalierung */
+    max-width: 300px;
+    /* Verhindert zu breites Wachsen */
 }
 
 .compare-route {
@@ -34,8 +38,10 @@
     font-size: 2rem;
     min-width: 16rem;
     min-height: 16rem;
-    flex: 1 1 auto; /* Ermöglicht gleichmäßige Skalierung */
-    max-width: 300px; /* Verhindert zu breites Wachsen */
+    flex: 1 1 auto;
+    /* Ermöglicht gleichmäßige Skalierung */
+    max-width: 300px;
+    /* Verhindert zu breites Wachsen */
 }
 
 .btn-create,
@@ -57,22 +63,29 @@
 /* Responsive für Tablets */
 @media (max-width: 768px) {
     .group-home {
-        gap: 1.5rem; /* Weniger Abstand auf Tablets */
+        gap: 1.5rem;
+        /* Weniger Abstand auf Tablets */
         padding: 15px;
     }
 
     .create-route,
     .compare-route {
-        min-width: 12rem; /* Kleinere Mindestbreite */
-        min-height: 12rem; /* Kleinere Mindesthöhe */
-        font-size: 1.5rem; /* Kleinere Schrift */
-        margin: 0; /* Margins entfernt */
+        min-width: 12rem;
+        /* Kleinere Mindestbreite */
+        min-height: 12rem;
+        /* Kleinere Mindesthöhe */
+        font-size: 1.5rem;
+        /* Kleinere Schrift */
+        margin: 0;
+        /* Margins entfernt */
     }
 
     .btn-create,
     .btn-compare {
-        font-size: 5rem; /* Kleinere Buttons */
-        border-radius: 15%; /* Abgerundetere Ecken */
+        font-size: 5rem;
+        /* Kleinere Buttons */
+        border-radius: 15%;
+        /* Abgerundetere Ecken */
         padding: 15px;
     }
 }
@@ -80,24 +93,33 @@
 /* Responsive für Smartphones */
 @media (max-width: 480px) {
     .group-home {
-        flex-direction: column; /* Elemente untereinander */
-        gap: 1rem; /* Noch weniger Abstand */
+        flex-direction: column;
+        /* Elemente untereinander */
+        gap: 1rem;
+        /* Noch weniger Abstand */
         padding: 10px;
     }
 
     .create-route,
     .compare-route {
-        min-width: 10rem; /* Noch kleinere Mindestbreite */
-        min-height: 10rem; /* Noch kleinere Mindesthöhe */
-        font-size: 1.2rem; /* Noch kleinere Schrift */
-        width: 100%; /* Volle Breite */
-        max-width: 250px; /* Begrenzte maximale Breite */
+        min-width: 10rem;
+        /* Noch kleinere Mindestbreite */
+        min-height: 10rem;
+        /* Noch kleinere Mindesthöhe */
+        font-size: 1.2rem;
+        /* Noch kleinere Schrift */
+        width: 100%;
+        /* Volle Breite */
+        max-width: 250px;
+        /* Begrenzte maximale Breite */
     }
 
     .btn-create,
     .btn-compare {
-        font-size: 4rem; /* Noch kleinere Buttons */
-        border-radius: 20%; /* Noch runder */
+        font-size: 4rem;
+        /* Noch kleinere Buttons */
+        border-radius: 20%;
+        /* Noch runder */
         padding: 12px;
     }
 }

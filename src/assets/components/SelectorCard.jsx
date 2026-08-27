@@ -4,16 +4,16 @@ import ErrorText from './ErrorText';
 import './SelectorCard.css'
 
 function SelectorCard() {
-  const APIkey = "1d75bc597b095c2b0ce0d472dfa07ca9" // TODO:  privat setzen? + neuer Key 
+  const APIkey = "xxx" // https://developer.themoviedb.org/docs/getting-started
   const [isFlipped, setIsFlipped] = useState(false) // Drehende Karte
-  const [currentIndex, setCurrentIndex] = useState(0) // Index "abfrage"
+  const [currentIndex, setCurrentIndex] = useState(0) // Index 
   const [movies, setMovies] = useState([]) // Film-Liste
   const currentMovie = movies[currentIndex] // Gibt einzelnd die Filme aus der Liste aus
-  const [liked, setliked] = useState([]) // Liste der gelikten Filme, weitergabe an download
+  const [liked, setliked] = useState([]) // Liste der gelikten Filme => download
   const location = useLocation();
-  const navigate = useNavigate(); // Zur Weiterleitung, wenn /create aufgerufen wird
-  const { activeGenres } = location.state || {}; // Übergabe von "selectcategory"
-  const [isDone, setIsDone] = useState(false); // Abfrage zur Beendung
+  const navigate = useNavigate(); // Weiterleitung => /create 
+  const { activeGenres } = location.state || {}; // <= "selectcategory"
+  const [isDone, setIsDone] = useState(false); // Vollendet? 
 
   function toggleFlip() {
     setIsFlipped((prev) => !prev)
@@ -30,16 +30,16 @@ function SelectorCard() {
           thriller: 53
         }; // Top 5 Kategorien
 
-        const allMovies = []; // Initialisieren der gesamnten FilmListe
+        const allMovies = []; // Initialisieren => gesamte FilmListe
 
-        for (let i = 0; i < activeGenres.length; i++) { // Geht so oft durch, wie die activeGenres-Liste lang ist
+        for (let i = 0; i < activeGenres.length; i++) { // itterierung länge der activeGenres-Liste 
           const genreId = genreMap[activeGenres[i]];
 
           const response = await fetch(
             `https://api.themoviedb.org/3/discover/movie?api_key=${APIkey}&with_genres=${genreId}&sort_by=vote_average.desc&vote_count.gte=100&language=de`
           ); // API-Abfrage
 
-          const data = await response.json(); // Die API-Abfrage wird als Json ausgegeben, daher setzte ich die Ergenisse in die Liste "MovieList"
+          const data = await response.json(); // Die API-Abfrage Ergebnisse => "MovieList"
 
           const MovieList = data.results.slice(0, 20).map(movie => ({
             id: movie.id,
@@ -50,7 +50,7 @@ function SelectorCard() {
             genre: activeGenres[i]
           }));
 
-          allMovies.push(...MovieList); // Legt alle Filme in eine ganze FilmListe mit Filmen aus allen gewählten Kategorien
+          allMovies.push(...MovieList); // alle Filme + gewählten Kategorien => push to MovieList
         }
 
         setMovies(allMovies);
@@ -106,22 +106,22 @@ function SelectorCard() {
     if (activeGenres === undefined || activeGenres.length === 0) {
       navigate('/selectcategory');
     }
-  }, [activeGenres, navigate]) // Weiterleitung zur Kategorie-Auswahl sollte der user direkt auf /create gehen wollen
+  }, [activeGenres, navigate]) // Weiterleitung von /create => /select
   if (movies.length === 0) {
-    return <div>🎬 Klappe und... </div> // Während der Browser Lädt#
+    return <div>🎬 Klappe und... </div> // Während der Browser Lädt
     // !!!Muss noch zu 'nem gif
   }
 
   const downloadJSON = () => {
-    const likedJsonString = JSON.stringify(liked, null, 2); // Macht aus der likedList zu einem JSON-String ("null, 2" zur Einrückung)
+    const likedJsonString = JSON.stringify(liked, null, 2); // aus der likedList => JSON-String ("null, 2" zur Einrückung)
     const blob = new Blob([likedJsonString]); // Datei Okjekt als Byte-Array
     const number = Math.random().toString().slice(2, 6) // zufällige Zahl nicht zu lang werden lassen durch slice
 
     // Download Link
-    const url = URL.createObjectURL(blob); // Temporäre url auf das Objekt
+    const url = URL.createObjectURL(blob); // Temporäre URL auf das Objekt
     const link = document.createElement('a'); // a-Tag link
     link.href = url; // Verweisung auf die Blob-url
-    link.download = `liked_list_${number}.json`; // Navigiert nicht, sondern lädt rundter +  random-Number um die Dateien nicht Umbennenen zu müssen und trotzdem zuweisbare Dateien zu haben
+    link.download = `liked_list_${number}.json`; // Navigiert nicht => lädt rundter +  random-Number 
     document.body.appendChild(link) // appendChild setzt es zum Ende von Body, für DOM
 
     // Download starten
@@ -130,9 +130,7 @@ function SelectorCard() {
     // Temporäres Aufräumen 
     document.body.removeChild(link);
     URL.revokeObjectURL(url);
-
   }
-
 
   if (isDone) { // Wenn isDone auf true gesetzt wurde (durch Abfrage ob MovieList zuende ist) wird der Download vorbereitet 
     console.log(liked)
@@ -232,8 +230,6 @@ function SelectorCard() {
 
       </div>
     </div>
-
-
   )
 }
 
