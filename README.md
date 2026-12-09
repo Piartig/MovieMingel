@@ -1,4 +1,5 @@
 # 🎬 MovieMingle
+moviemingle.cowzy.dev
 
 **Gemeinsame Filmvorlieben in Gruppen finden – ohne Registrierung, ohne Backend.**
 
@@ -66,8 +67,8 @@ npm install
 npm run dev
 ```
 
-<!-- TODO (Pia): Prüfen, wie der API-Key im Code geladen wird, und diesen Abschnitt anpassen. Beispiel: -->
-Den API-Key trägst du in einer `.env`-Datei im Projektordner ein:
+
+Den API-Key trägst du in selectorcard.jsx ein, dafür besuchst du die Seite themoviedb und erstellst dir einen eigenen.
 
 ```
 VITE_TMDB_API_KEY=dein_api_key
