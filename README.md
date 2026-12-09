@@ -71,7 +71,7 @@ npm run dev
 Den API-Key trägst du in selectorcard.jsx ein, dafür besuchst du die Seite themoviedb und erstellst dir einen eigenen.
 
 ```
-VITE_TMDB_API_KEY=dein_api_key
+https://www.themoviedb.org/settings/api
 ```
 
 Weitere Befehle:
