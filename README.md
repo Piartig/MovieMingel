@@ -1,5 +1,5 @@
 # 🎬 MovieMingle
-moviemingle.cowzy.dev
+Zur [Webseite](https://MovieMingle.cowzy.dev)
 
 **Gemeinsame Filmvorlieben in Gruppen finden – ohne Registrierung, ohne Backend.**
 
